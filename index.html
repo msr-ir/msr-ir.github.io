@@ -1,0 +1,2605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mojtaba Sajadfar — Front-End Developer, WebGIS</title>
+    <meta
+      name="description"
+      content="Mojtaba Sajadfar — Front-End Developer specializing in WebGIS platforms, PWAs, and spatial data interfaces. Based in Yazd, Islamic Republic Of IRAN."
+    />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- Reset ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      figure {
+        margin: 0;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      /* ---------- Tokens (dark only) ---------- */
+      :root {
+        --bg: #0a0c0f;
+        --bg-elevated: #12151a;
+        --bg-elevated-a: rgba(18, 21, 26, 0.4);
+        --bg-elevated-2: #1a1e25;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text: #edf0f2;
+        --text-muted: #98a1ac;
+        --text-faint: #5c6570;
+        --gold: #dea404;
+        --gold-bright: #f6c744;
+        --gold-dim: rgba(222, 164, 4, 0.14);
+        --gold-line: rgba(222, 164, 4, 0.22);
+        --gold-faint: rgba(222, 164, 4, 0.06);
+        --nav-bg: rgba(10, 12, 15, 0.72);
+        --overlay-bg: rgba(8, 9, 11, 0.98);
+        --on-accent: #17130a;
+
+        --grad: linear-gradient(135deg, #ffd23f 0%, #dea404 45%, #ff6a3d 100%);
+        --grad-soft: linear-gradient(
+          135deg,
+          rgba(255, 210, 63, 0.16),
+          rgba(222, 164, 4, 0.1) 45%,
+          rgba(255, 106, 61, 0.16) 100%
+        );
+        --grad-line: linear-gradient(
+          135deg,
+          rgba(255, 210, 63, 0.4),
+          rgba(255, 106, 61, 0.4)
+        );
+        --grad-border: linear-gradient(
+          120deg,
+          #ffd23f,
+          #dea404,
+          #ff6a3d,
+          #f6c744,
+          #ffd23f
+        );
+        --elev-fill: linear-gradient(
+          var(--bg-elevated-a),
+          var(--bg-elevated-a)
+        );
+
+        --font-display: "Space Grotesk", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+
+        --space-2: 8px;
+        --space-3: 16px;
+        --space-4: 24px;
+        --space-5: 40px;
+        --space-6: 64px;
+        --space-7: 120px;
+        --space-8: 190px;
+
+        --container: 1180px;
+        --radius: 14px;
+        --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        isolation: isolate;
+        transition:
+          background 0.3s var(--ease),
+          color 0.3s var(--ease);
+      }
+
+      /* Keep the fixed artwork in its own, lowest stacking layer. Using negative
+         z-index here can make fixed elements jump above backdrop-filter panels
+         while scrolling in Chromium/WebKit. */
+      main,
+      .footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .grad-text {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* ---------- Gradient-border, animated-background cards ---------- */
+      @keyframes flagshipBorderShift {
+        0% {
+          background-position: 0% 20%;
+        }
+        100% {
+          background-position: 100% 80%;
+        }
+      }
+      /* ---------- Shared "panel" card look — layers panel, flagship, work cards, contact ---------- */
+      .layers-panel,
+      .flagship,
+      .work-card,
+      .contact-panel {
+        animation: flagshipBorderShift 5s linear infinite alternate;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--gold-line);
+        border-radius: var(--radius);
+        padding: var(--space-5);
+        background:
+          linear-gradient(
+            160deg,
+            rgba(222, 164, 4, 0.07),
+            rgba(222, 164, 4, 0.01) 60%
+          ),
+          rgba(10, 12, 15, 0.82);
+        background-size: 220% 220%;
+        margin-bottom: var(--space-6);
+        position: relative;
+        overflow: hidden;
+      }
+      .layers-panel {
+        padding: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .work-card,
+        .flagship,
+        .layers-panel,
+        .contact-panel {
+          animation: none !important;
+        }
+      }
+
+      /* ---------- Plexus / Islamic Republic Of IRAN map background ---------- */
+      .bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      #iranMap {
+        width: 100%;
+        height: 100%;
+      }
+      #iranMap .iran-outline {
+        fill: var(--gold-faint);
+        stroke: url(#irGrad);
+        stroke-width: 2.2;
+        opacity: 0.4;
+      }
+      #iranMap .yazd-marker {
+        opacity: 1;
+      }
+      #iranMap .yazd-label {
+        font-family: var(--font-mono);
+        font-weight: 800;
+        font-size: 12px;
+        fill: var(--gold-bright);
+        letter-spacing: 0.08em;
+      }
+      #iranMap .yazd-dot {
+        fill: var(--gold-bright);
+      }
+      #iranMap .yazd-ping {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        transform-origin: center;
+        animation: ping 2.6s ease-out infinite;
+      }
+      @keyframes ping {
+        0% {
+          r: 6;
+          opacity: 0.95;
+        }
+        100% {
+          r: 30;
+          opacity: 0;
+        }
+      }
+      #plexus {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.18;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #plexus {
+          opacity: 0.09;
+        }
+        #iranMap .yazd-ping {
+          animation: none;
+          opacity: 0.4;
+        }
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding-inline: clamp(20px, 5vw, 48px);
+      }
+      .section {
+        padding-block: clamp(50px, 0vw, 96px);
+        position: relative;
+        scroll-margin-top: 84px;
+      }
+      .section#about {
+        padding-block: clamp(50px, 0vw, 130px);
+      }
+      .section-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: var(--space-3);
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--grad);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .section-title {
+        font-size: clamp(1.8rem, 3vw + 1rem, 2.6rem);
+        font-weight: 600;
+        max-width: 20ch;
+        margin-bottom: var(--space-4);
+      }
+      .lede {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        max-width: 56ch;
+      }
+
+      /* skip link */
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: var(--gold);
+        color: var(--on-accent);
+        padding: 10px 16px;
+        z-index: 999;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+      }
+      .skip-link:focus {
+        left: 12px;
+        top: 12px;
+      }
+
+      /* ---------- Reveal-on-scroll ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s var(--ease),
+          transform 0.7s var(--ease);
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        letter-spacing: 0.03em;
+        padding: 13px 22px;
+        border-radius: 999px;
+        transition: all 0.25s var(--ease);
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: var(--grad);
+        color: var(--on-accent);
+        font-weight: 600;
+      }
+      .btn-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -8px rgba(222, 164, 4, 0.55);
+      }
+      .btn-ghost {
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        transform: translateY(-2px);
+      }
+      .btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 100;
+        background: var(--nav-bg);
+        backdrop-filter: blur(14px) saturate(140%);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+      .brand img {
+        width: 30px;
+        height: 30px;
+      }
+      .nav-links {
+        display: flex;
+        gap: var(--space-5);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+      }
+      .nav-links a {
+        color: var(--text-muted);
+        position: relative;
+        padding-bottom: 4px;
+        transition: color 0.2s;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: 0;
+        height: 1px;
+        background: var(--gold);
+        transition: right 0.3s var(--ease);
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--text);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        right: 0;
+      }
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+      }
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        padding: 6px;
+      }
+      .nav-toggle span {
+        width: 20px;
+        height: 2px;
+        background: var(--text);
+        display: block;
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: var(--overlay-bg);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s var(--ease);
+      }
+      .mobile-menu.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .mobile-menu a {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        color: var(--text);
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        min-height: 118svh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 0px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .hero-contours {
+        position: absolute;
+        right: -10%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 62%;
+        max-width: 780px;
+        opacity: 0.5;
+        z-index: 0;
+      }
+      .hero-contours svg {
+        width: 100%;
+        height: auto;
+      }
+      .contour-path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1;
+      }
+      .contour-1 {
+        opacity: 0.55;
+        animation: driftA 34s ease-in-out infinite;
+      }
+      .contour-2 {
+        opacity: 0.4;
+        animation: driftB 42s ease-in-out infinite;
+      }
+      .contour-3 {
+        opacity: 0.28;
+        animation: driftA 50s ease-in-out infinite reverse;
+      }
+      .contour-4 {
+        opacity: 0.16;
+        animation: driftB 60s ease-in-out infinite reverse;
+      }
+      @keyframes driftA {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate(-14px, 10px) rotate(0.6deg);
+        }
+      }
+      @keyframes driftB {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate(12px, -14px) rotate(-0.6deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .contour-1,
+        .contour-2,
+        .contour-3,
+        .contour-4 {
+          animation: none;
+        }
+      }
+      .hero-watermark {
+        position: absolute;
+        left: -6%;
+        bottom: -12%;
+        width: 46%;
+        max-width: 460px;
+        opacity: 0.05;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: var(--space-6);
+        align-items: center;
+      }
+
+      .hero-rotator {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--text-faint);
+        margin-bottom: var(--space-5);
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-rotator-word {
+        color: var(--gold);
+        position: relative;
+        display: inline-block;
+        transition:
+          opacity 0.35s var(--ease),
+          transform 0.35s var(--ease);
+      }
+      .hero-rotator-word.swap {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      .hero-copy {
+        padding-top: var(--space-4);
+        padding-bottom: var(--space-6);
+        max-width: 640px;
+      }
+      .hero-eyebrow {
+        font-family: var(--font-mono);
+        color: var(--gold);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: var(--space-5);
+      }
+      .hero-title {
+        font-size: clamp(3rem, 7vw, 6.4rem);
+        line-height: 1.02;
+        font-weight: 700;
+        margin-bottom: var(--space-4);
+      }
+      .hero-title .last {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-role {
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+        color: var(--text-muted);
+        font-weight: 500;
+        max-width: 30ch;
+        margin-bottom: var(--space-5);
+      }
+      .hero-desc {
+        color: var(--text-muted);
+        max-width: 62ch;
+        margin-bottom: var(--space-6);
+        font-size: 1.05rem;
+      }
+      .hero-actions {
+        display: flex;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+        margin-bottom: var(--space-6);
+      }
+      .hero-loc {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-faint);
+      }
+      .hero-loc svg {
+        width: 14px;
+        height: 14px;
+        color: var(--gold);
+      }
+
+      .hero-fade-in > * {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: fadeUp 0.8s var(--ease) forwards;
+      }
+      .hero-fade-in > *:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .hero-fade-in > .hero-title {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .hero-fade-in > *:nth-child(3) {
+        animation-delay: 0.56s;
+      }
+      .hero-fade-in > *:nth-child(4) {
+        animation-delay: 0.7s;
+      }
+      .hero-fade-in > *:nth-child(5) {
+        animation-delay: 0.84s;
+      }
+      .hero-fade-in > *:nth-child(6) {
+        animation-delay: 0.98s;
+      }
+      .hero-fade-in > *:nth-child(7) {
+        animation-delay: 1.12s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Name reveal — its own rhythm, a beat behind the eyebrow, a beat ahead of the rest */
+      .title-line {
+        display: block;
+        opacity: 0;
+        transform: translateY(42px);
+        animation: titleRhythm 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.18) forwards;
+      }
+      .title-line-1 {
+        animation-delay: 0.16s;
+      }
+      .title-line-2 {
+        animation-delay: 0.36s;
+      }
+      @keyframes titleRhythm {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-fade-in > * {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+        .title-line {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+        .hero-terminal {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+        .term-body > * {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+        .term-cursor {
+          animation: none;
+        }
+      }
+
+      /* ---------- Hero terminal — "whoami" ---------- */
+      .hero-terminal {
+        position: relative;
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        border: 1px solid var(--gold-line);
+        border-radius: var(--radius);
+        background:
+          linear-gradient(
+            160deg,
+            rgba(222, 164, 4, 0.07),
+            rgba(222, 164, 4, 0.01) 60%
+          ),
+          rgba(10, 12, 15, 0.82);
+        background-size: 220% 220%;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        animation:
+          flagshipBorderShift 5s linear infinite alternate,
+          heroTermIn 1s var(--ease) forwards;
+        animation-delay: 0s, 0.5s;
+        opacity: 0;
+        transform: translateY(26px) scale(0.97);
+        box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.65);
+      }
+      @keyframes heroTermIn {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .term-bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .term-dot-r {
+        background: #ff5f57;
+      }
+      .term-dot-y {
+        background: #febc2e;
+      }
+      .term-dot-g {
+        background: #28c840;
+      }
+      .term-title {
+        margin-left: 8px;
+        color: var(--text-faint);
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+      }
+      .term-body {
+        padding: 22px 20px 28px;
+      }
+      .term-line {
+        color: var(--text-muted);
+        margin: 0 0 4px;
+      }
+      .term-prompt {
+        color: var(--gold);
+        margin-right: 8px;
+      }
+      .term-out {
+        color: var(--text);
+        margin: 0 0 16px;
+        padding-left: 16px;
+      }
+      .term-out-strong {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      .term-out:last-child {
+        margin-bottom: 0;
+      }
+      .term-cursor {
+        display: inline-block;
+        width: 7px;
+        height: 1em;
+        margin-left: 5px;
+        vertical-align: -2px;
+        background: var(--gold);
+        animation: termBlink 1s steps(1) infinite;
+      }
+      @keyframes termBlink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .term-body > * {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: termLineIn 0.5s var(--ease) forwards;
+      }
+      .term-body > *:nth-child(1) {
+        animation-delay: 0.85s;
+      }
+      .term-body > *:nth-child(2) {
+        animation-delay: 0.95s;
+      }
+      .term-body > *:nth-child(3) {
+        animation-delay: 1.1s;
+      }
+      .term-body > *:nth-child(4) {
+        animation-delay: 1.2s;
+      }
+      .term-body > *:nth-child(5) {
+        animation-delay: 1.35s;
+      }
+      .term-body > *:nth-child(6) {
+        animation-delay: 1.45s;
+      }
+      .term-body > *:nth-child(7) {
+        animation-delay: 1.6s;
+      }
+      .term-body > *:nth-child(8) {
+        animation-delay: 1.7s;
+      }
+      .term-body > *:nth-child(9) {
+        animation-delay: 1.85s;
+      }
+      @keyframes termLineIn {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-terminal {
+          order: -1;
+          margin-bottom: var(--space-4);
+        }
+      }
+
+      .scroll-cue {
+        position: absolute;
+        left: 50%;
+        bottom: 34px;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        color: var(--text-faint);
+        z-index: 1;
+      }
+      .scroll-cue .line {
+        width: 1px;
+        height: 34px;
+        background: linear-gradient(var(--gold), transparent);
+        animation: pulseLine 2.2s ease-in-out infinite;
+      }
+      @keyframes pulseLine {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .scroll-cue .line {
+          animation: none;
+          opacity: 0.6;
+        }
+      }
+
+      /* ---------- About ---------- */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: var(--space-7);
+        align-items: start;
+      }
+      .about-text p {
+        color: var(--text-muted);
+        margin-bottom: var(--space-4);
+        max-width: 54ch;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+        margin-top: var(--space-5);
+        max-width: 480px;
+      }
+      .stat {
+        border-top: 1px solid var(--border-strong);
+        padding-top: 12px;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+        font-weight: 700;
+        line-height: 1;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .stat-label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        margin-top: 6px;
+        letter-spacing: 0.02em;
+      }
+
+      .layers-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .layers-head .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 8px var(--gold);
+      }
+      .layer-group {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .layer-group:last-child {
+        border-bottom: none;
+      }
+      .layer-group-title {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+      }
+      .layer-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .layer-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        padding: 6px 10px;
+        border: 1px solid var(--border-strong);
+        border-radius: 7px;
+        color: var(--text);
+        opacity: 0;
+        transform: translateX(-6px);
+        transition:
+          opacity 0.5s var(--ease),
+          transform 0.5s var(--ease),
+          border-color 0.2s;
+      }
+      .layer-item:hover {
+        border-color: var(--gold);
+      }
+      .layer-item .toggle {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--gold);
+        flex: none;
+      }
+      .layers-panel.is-visible .layer-item {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- Experience ---------- */
+      .timeline {
+        border-left: 1px solid var(--border-strong);
+        padding-left: var(--space-5);
+        position: relative;
+      }
+      .tl-node {
+        position: relative;
+        padding-bottom: var(--space-6);
+      }
+      .tl-node:last-child {
+        padding-bottom: 0;
+      }
+      .tl-node::before {
+        content: "";
+        position: absolute;
+        left: calc(-1 * var(--space-5) - 5px);
+        top: 4px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--gold);
+      }
+      .tl-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .tl-role {
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+        font-weight: 600;
+      }
+      .tl-period {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--gold);
+        background: var(--gold-dim);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .tl-org {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: var(--space-3);
+        max-width: 60ch;
+      }
+      .tl-products {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: var(--space-4);
+      }
+      .tl-product {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        padding: 6px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        color: var(--text-muted);
+        transition: all 0.2s;
+      }
+      .tl-product:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .tl-modules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tl-module {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-faint);
+        padding: 4px 10px;
+        border: 1px dashed var(--border-strong);
+        border-radius: 6px;
+      }
+      .tl-node--edu .tl-role {
+        font-size: 1.05rem;
+      }
+      .tl-node--edu .tl-org {
+        margin-bottom: 0;
+      }
+
+      /* ---------- Work ---------- */
+      .flagship-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: var(--gold-dim);
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: var(--space-4);
+      }
+      .flagship-badge .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .flagship h3 {
+        font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+        margin-bottom: 10px;
+      }
+      .flagship p {
+        color: var(--text-muted);
+        max-width: 62ch;
+        margin-bottom: var(--space-4);
+      }
+      .stack-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: var(--space-4);
+      }
+      .stack-tag {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        padding: 5px 11px;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        color: var(--text-muted);
+      }
+      .flagship-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-faint);
+      }
+      .flagship-foot svg {
+        width: 14px;
+        height: 14px;
+        color: var(--gold);
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+        grid-auto-flow: dense;
+      }
+      .work-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition:
+          transform 0.3s var(--ease),
+          box-shadow 0.3s;
+      }
+      .work-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+      }
+      /* Animated topographic/graticule SVG drifting behind each work card */
+      .work-card::before {
+        content: "";
+        position: absolute;
+        inset: -30%;
+        z-index: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 0H64M0 32H64M0 64H64M0 0V64M32 0V64M64 0V64' stroke='%23dea404' stroke-width='0.6' fill='none'/%3E%3Ccircle cx='32' cy='32' r='1.5' fill='%23dea404'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 64px 64px;
+        opacity: 0.07;
+        animation: workCardDrift 24s linear infinite;
+      }
+      .work-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      @keyframes workCardDrift {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(-64px, -64px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .work-card::before {
+          animation: none;
+        }
+      }
+      /* geotajak-sdk & Geotajak3 are the flagship-adjacent products — give them more room */
+      .work-card--featured {
+        grid-column: span 2;
+      }
+      .work-card--featured .role-badge {
+        background: var(--gold);
+        color: var(--on-accent);
+        font-weight: 700;
+      }
+      .work-card--featured h4 {
+        font-size: 1.2rem;
+      }
+      @media (max-width: 620px) {
+        .work-card--featured {
+          grid-column: span 1;
+        }
+      }
+      .work-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .work-card h4 {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-top: 0px;
+      }
+      .work-card-link {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        transition: all 0.2s;
+      }
+      .work-card:hover .work-card-link {
+        border-color: var(--gold);
+        color: var(--gold);
+        transform: rotate(45deg);
+      }
+      .work-card-link svg {
+        width: 14px;
+        height: 14px;
+      }
+      .work-card p {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        flex: 1;
+      }
+      .pkg-install {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--gold-bright);
+        background: var(--gold-dim);
+        padding: 7px 11px;
+        border-radius: 6px;
+        width: fit-content;
+      }
+      .role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.04em;
+        color: var(--gold);
+        background: var(--gold-dim);
+        padding: 3px 9px;
+        border-radius: 999px;
+        width: fit-content;
+      }
+      .work-card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .work-card-tag {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-faint);
+        padding: 3px 8px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+      }
+
+      /* ---------- Contact ---------- */
+      .contact-panel {
+        padding: var(--space-6) var(--space-5);
+        margin-bottom: 0;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: var(--space-7);
+        align-items: center;
+      }
+      .contact-title {
+        font-size: clamp(2rem, 3.6vw, 3.2rem);
+        font-weight: 600;
+        max-width: 14ch;
+        margin-bottom: var(--space-4);
+      }
+      .contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-top: 1px solid var(--border);
+      }
+      .contact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 4px;
+        border-bottom: 1px solid var(--border);
+        transition: padding-left 0.25s var(--ease);
+      }
+      a.contact-row:hover {
+        padding-left: 10px;
+        border-color: var(--gold-line);
+      }
+      .contact-row-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .contact-row-left svg {
+        width: 17px;
+        height: 17px;
+        color: var(--gold);
+      }
+      .contact-row-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-faint);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .contact-row-value {
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+      }
+      .contact-row-arrow {
+        color: var(--text-faint);
+        transition:
+          transform 0.25s,
+          color 0.25s;
+      }
+      a.contact-row:hover .contact-row-arrow {
+        color: var(--gold);
+        transform: translateX(3px);
+      }
+      .contact-row-arrow svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: var(--space-5) 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-faint);
+      }
+      .footer-brand img {
+        width: 20px;
+        height: 20px;
+        opacity: 0.8;
+      }
+      .footer-tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-faint);
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-6);
+        }
+        .work-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-row {
+          max-width: none;
+        }
+      }
+      @media (max-width: 620px) {
+        .work-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .hero-loc {
+          flex-wrap: wrap;
+        }
+        .contact-row {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-layer" aria-hidden="true">
+      <svg
+        id="iranMap"
+        viewBox="0 0 560 460"
+        preserveAspectRatio="xMidYMid meet"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="irGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffd23f" />
+            <stop offset="45%" stop-color="#dea404" />
+            <stop offset="100%" stop-color="#ff6a3d" />
+          </linearGradient>
+        </defs>
+        <path
+          class="iran-outline"
+          d="M285.6,88.1 L309.4,82.8 L328.7,67.3 L346.8,68.1 L358.7,63.1 L377.9,65.6 L407.9,79.3 L429.5,82.3 L460.4,106.2 L480.6,107.2 L483.0,130.0 L472.0,163.7 L464.5,183.4 L476.3,187.4 L464.7,202.2 L473.6,223.9 L475.7,241.0 L496.2,245.6 L498.4,263.0 L473.9,287.6 L487.3,301.8 L498.2,318.2 L524.1,330.1 L524.8,353.9 L537.8,358.3 L540.0,370.8 L500.9,384.8 L490.7,416.2 L439.8,408.0 L410.3,401.8 L379.7,398.3 L368.2,365.1 L355.2,360.3 L334.4,365.1 L307.1,378.2 L274.0,369.3 L246.7,348.5 L220.7,340.7 L202.6,315.1 L182.6,279.0 L168.0,283.3 L150.8,274.4 L140.7,284.9 L125.7,270.7 L125.5,256.3 L116.8,256.3 L121.3,236.7 L107.3,216.1 L74.1,201.3 L55.4,175.5 L61.7,154.4 L75.3,145.1 L73.3,129.3 L55.5,121.1 L38.0,88.8 L23.2,67.1 L28.5,58.8 L20.0,27.7 L38.5,20.0 L42.8,30.2 L56.5,42.7 L75.1,46.3 L84.9,45.5 L116.8,25.5 L127.0,23.5 L135.0,31.5 L125.6,44.9 L142.5,59.1 L149.2,57.7 L157.8,77.7 L183.5,83.3 L202.3,96.9 L240.8,101.6 L283.1,94.4 Z"
+        />
+        <g class="yazd-marker" transform="translate(297.7,231.6)">
+          <circle class="yazd-ping" r="6" />
+          <circle class="yazd-dot" r="6" />
+          <text class="yazd-label" x="12" y="-10">YAZD</text>
+        </g>
+      </svg>
+    </div>
+    <canvas id="plexus" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand"><img src="logo.png" alt="MSR" /> MSR</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a
+            href="mailto:msr26.ir@gmail.com"
+            class="btn btn-ghost"
+            style="padding: 9px 16px"
+            >Say hello</a
+          >
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <div class="hero-bg">
+          <div class="hero-contours" aria-hidden="true">
+            <svg viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
+              <path
+                class="contour-path contour-1"
+                d="M330,250 C380,200 470,205 510,255 C550,305 545,365 495,400 C445,435 365,430 320,385 C275,340 280,300 330,250 Z"
+              />
+              <path
+                class="contour-path contour-2"
+                d="M280,210 C350,140 500,145 560,225 C620,305 605,405 520,460 C435,515 305,500 240,420 C175,340 210,280 280,210 Z"
+              />
+              <path
+                class="contour-path contour-3"
+                d="M230,170 C330,80 540,90 615,195 C690,300 665,430 555,505 C445,580 275,555 190,450 C105,345 130,260 230,170 Z"
+              />
+              <path
+                class="contour-path contour-4"
+                d="M180,130 C310,20 580,35 670,165 C760,295 725,455 585,545 C445,635 235,600 130,475 C25,350 50,240 180,130 Z"
+              />
+            </svg>
+          </div>
+          <img
+            src="logo.png"
+            alt=""
+            class="hero-watermark"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy hero-fade-in">
+              <div class="hero-eyebrow">Front-End Developer</div>
+              <h1 class="hero-title">
+                <span class="title-line title-line-1"
+                  ><span class="last">Moj</span>taba</span
+                ><span class="title-line title-line-2"
+                  >Saj<span class="last">adfar</span></span
+                >
+              </h1>
+              <p class="hero-role">
+                I turn spatial data into interfaces people can actually
+                navigate.
+              </p>
+              <p class="hero-desc">
+                Six years building WebGIS platforms, PWAs, and custom OpenLayers
+                modules — from municipal fleet systems to national open-data
+                catalogs.
+              </p>
+              <div class="hero-rotator" aria-live="polite">
+                <span>Hands-on with</span>
+                <span class="hero-rotator-word" id="rotatorWord"
+                  >OGC Web Services</span
+                >
+              </div>
+              <div class="hero-actions">
+                <a href="#work" class="btn btn-primary">
+                  View work
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <a href="Mojtaba_Sajadfar.pdf" class="btn btn-ghost" download>
+                  Download CV
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+                  </svg>
+                </a>
+              </div>
+              <div class="hero-loc">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"
+                  />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                Yazd, Islamic Republic Of IRAN
+              </div>
+            </div>
+
+            <div class="hero-terminal" aria-label="Who am I — terminal">
+              <div class="term-bar">
+                <span class="term-dot term-dot-r"></span>
+                <span class="term-dot term-dot-y"></span>
+                <span class="term-dot term-dot-g"></span>
+                <span class="term-title">guest@sajadfar:~</span>
+              </div>
+              <div class="term-body">
+                <p class="term-line">
+                  <span class="term-prompt">$</span>whoami
+                </p>
+                <p class="term-out term-out-strong">Mojtaba Sajadfar</p>
+                <p class="term-line">
+                  <span class="term-prompt">$</span>cat role.txt
+                </p>
+                <p class="term-out">Front-End Developer</p>
+                <p class="term-line">
+                  <span class="term-prompt">$</span>cat location.txt
+                </p>
+                <p class="term-out">Yazd, Islamic Republic Of IRAN</p>
+                <p class="term-line">
+                  <span class="term-prompt">$</span>./stack.sh --core
+                </p>
+                <p class="term-out">
+                  Angular · TypeScript · Ionic · OpenLayers · NestJS
+                </p>
+                <p class="term-line">
+                  <span class="term-prompt">$</span>status --available<span
+                    class="term-cursor"
+                    aria-hidden="true"
+                  ></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section" id="about">
+        <div class="container section-inner">
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <div class="eyebrow">About</div>
+              <h2 class="section-title">
+                From raw coordinates to shipped product.
+              </h2>
+              <p>
+                I'm a Front-End Developer based in Yazd, Islamic Republic Of
+                IRAN, specializing in WebGIS applications and progressive web
+                apps. For the past six years I've built and maintained
+                high-performance mapping platforms — integrating spatial data,
+                customizing open-source GIS libraries, and shaping messy
+                geographic datasets into interfaces people can actually use.
+              </p>
+              <p>
+                Outside of client work, I design and build full-stack products
+                end to end on my own — including Yooz, a complete attendance and
+                workforce platform, front-end to database.
+              </p>
+
+              <div class="stat-row">
+                <div class="stat">
+                  <div class="stat-num" data-count="6">0</div>
+                  <div class="stat-label">Years in WebGIS</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num" data-count="9">0</div>
+                  <div class="stat-label">Modules &amp; platforms shipped</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num" data-count="5">0</div>
+                  <div class="stat-label">Live products below</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="layers-panel reveal" id="layersPanel">
+              <div class="layers-head">
+                Skills — active layers <span class="dot"></span>
+              </div>
+              <div class="layer-group">
+                <div class="layer-group-title">Markup &amp; style</div>
+                <div class="layer-items">
+                  <span class="layer-item"
+                    ><span class="toggle"></span>HTML</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>CSS</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>SASS</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Bootstrap</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Ng-Zorro</span
+                  >
+                </div>
+              </div>
+              <div class="layer-group">
+                <div class="layer-group-title">Languages &amp; frameworks</div>
+                <div class="layer-items">
+                  <span class="layer-item"
+                    ><span class="toggle"></span>JavaScript</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>TypeScript</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Angular</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Ionic</span
+                  >
+                </div>
+              </div>
+              <div class="layer-group">
+                <div class="layer-group-title">Geospatial</div>
+                <div class="layer-items">
+                  <span class="layer-item"
+                    ><span class="toggle"></span>OpenLayers</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>ol-ext</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Cesium 3D</span
+                  >
+                </div>
+              </div>
+              <div class="layer-group">
+                <div class="layer-group-title">Backend &amp; DevOps</div>
+                <div class="layer-items">
+                  <span class="layer-item"
+                    ><span class="toggle"></span>NestJS</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Docker</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>PostgreSQL</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Redis</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Prisma</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Firebase</span
+                  >
+                </div>
+              </div>
+              <div class="layer-group">
+                <div class="layer-group-title">Workflow</div>
+                <div class="layer-items">
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Git</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Jira</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>REST APIs</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>MVC</span
+                  >
+                </div>
+              </div>
+              <div class="layer-group">
+                <div class="layer-group-title">
+                  Applied on live GIS products
+                </div>
+                <div class="layer-items">
+                  <span class="layer-item"
+                    ><span class="toggle"></span>OGC · WMS/WFS</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>PWA</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Role-based access</span
+                  >
+                  <span class="layer-item"
+                    ><span class="toggle"></span>Cartable workflows</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section" id="experience">
+        <div class="container section-inner">
+          <div class="reveal" style="margin-bottom: var(--space-6)">
+            <div class="eyebrow">Experience</div>
+            <h2 class="section-title">Where I've built.</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-node reveal">
+              <div class="tl-meta">
+                <span class="tl-role">Front-End Developer — Saafaa</span>
+                <span class="tl-period">May 2020 — Present</span>
+              </div>
+              <p class="tl-org">
+                A knowledge-based company building WebGIS applications to
+                gather, share, and monitor spatial data. I've worked across the
+                full product line — from national data platforms to municipal
+                fleet and asset systems.
+              </p>
+
+              <div class="tl-products">
+                <span class="tl-product">Geotajak3</span>
+                <span class="tl-product">Geoportal</span>
+                <span class="tl-product">FMS</span>
+                <span class="tl-product">Data Catalog Platform</span>
+              </div>
+
+              <div class="tl-modules">
+                <span class="tl-module">3D Map Layers</span>
+                <span class="tl-module">Panorama</span>
+                <span class="tl-module">Cartable</span>
+                <span class="tl-module">Urban Accident Management</span>
+                <span class="tl-module">Green Space Management</span>
+                <span class="tl-module">Asphalt Management</span>
+              </div>
+            </div>
+
+            <div class="tl-node tl-node--edu reveal">
+              <div class="tl-meta">
+                <span class="tl-role">B.Sc. Computer Software Engineering</span>
+                <span class="tl-period">2018 — 2020</span>
+              </div>
+              <p class="tl-org">
+                Amirkabir University, Arak, Markazi, Islamic Republic Of IRAN
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="section" id="work">
+        <div class="container section-inner">
+          <div class="reveal" style="margin-bottom: var(--space-6)">
+            <div class="eyebrow">Selected work</div>
+            <h2 class="section-title">
+              Platforms in production, plus one I built alone.
+            </h2>
+            <p class="lede">
+              Front-end development and ongoing maintenance across five live GIS
+              products at Saafaa, plus Yooz — a workforce mobile app I designed
+              and shipped entirely on my own, front-end to database.
+            </p>
+          </div>
+
+          <div class="flagship reveal">
+            <span class="flagship-badge"
+              ><span class="dot"></span>Personal project — solo, start to
+              finish</span
+            >
+            <h3>Yooz — Workforce Attendance Mobile App</h3>
+            <p>
+              A mobile HR and attendance app I designed and built end to end:
+              two-step OTP login, live check-in dashboards, multi-step approval
+              workflows (Cartable), payroll, push notifications for approvals
+              and shift updates, and an admin console for managing users,
+              groups, and shifts.
+            </p>
+            <div class="stack-tags">
+              <span class="stack-tag">Angular 20</span>
+              <span class="stack-tag">Ionic 8 · Mobile</span>
+              <span class="stack-tag">NestJS</span>
+              <span class="stack-tag">Prisma</span>
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">Redis</span>
+              <span class="stack-tag">JWT + OTP auth</span>
+              <span class="stack-tag">Firebase Notifications</span>
+            </div>
+            <div class="flagship-foot">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="11" width="18" height="10" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              Private build — architected and coded solo, from database schema
+              to UI
+            </div>
+          </div>
+
+          <a
+            class="work-card work-card--featured reveal"
+            href="https://geotajak.ir/products/geotajak"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="work-card-top">
+              <h4>Geotajak3</h4>
+              <span class="work-card-link"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M7 17L17 7M9 7h8v8" /></svg
+              ></span>
+            </div>
+            <span class="role-badge">Front-end dev &amp; maintenance</span>
+            <p>
+              An open-source WebGIS core for managing vector/raster layers, 3D
+              maps, and satellite imagery — with OGC services, advanced
+              cartography, and Cartable workflow tools built in.
+            </p>
+            <div class="work-card-tags">
+              <span class="work-card-tag">OGC · WMS/WFS</span
+              ><span class="work-card-tag">3D Maps</span
+              ><span class="work-card-tag">Mobile GIS</span>
+            </div>
+          </a>
+          <div class="work-grid">
+            <div class="work-card work-card--pkg work-card--featured reveal">
+              <div class="work-card-top">
+                <h4>geotajak-sdk</h4>
+                <span class="work-card-link" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M21 8l-9-5-9 5 9 5 9-5z" />
+                    <path d="M3 8v8l9 5 9-5V8" />
+                    <path d="M12 13v8" /></svg
+                ></span>
+              </div>
+              <span class="role-badge">Personal npm package — solo build</span>
+              <p>
+                A lightweight OpenLayers wrapper I designed and published as an
+                npm package: WMS layers with live GetFeatureInfo, draw &amp;
+                measurement tools, proxied or direct XYZ basemaps, and a fully
+                theme-able UI (toolbar, layer switcher, color picker, HUD) —
+                framework-agnostic, with ready-made React and Angular examples.
+              </p>
+              <div class="work-card-tags">
+                <span class="work-card-tag">OpenLayers · WMS</span
+                ><span class="work-card-tag">TypeScript</span
+                ><span class="work-card-tag">Draw &amp; Identify</span>
+              </div>
+              <!-- <code class="pkg-install">npm install geotajak-sdk</code> -->
+            </div>
+            <a
+              class="work-card reveal"
+              href="https://geotajak.ir/products/data-catalog"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="work-card-top">
+                <h4>Data Catalog Platform</h4>
+                <span class="work-card-link"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M7 17L17 7M9 7h8v8" /></svg
+                ></span>
+              </div>
+              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <p>
+                A centralized hub for searching, previewing, and downloading an
+                organization's spatial datasets, with direct WMS/WFS access and
+                metadata management.
+              </p>
+              <div class="work-card-tags">
+                <span class="work-card-tag">WMS/WFS</span
+                ><span class="work-card-tag">Metadata</span>
+              </div>
+            </a>
+            <a
+              class="work-card reveal"
+              href="https://geotajak.ir/products/accident"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="work-card-top">
+                <h4>Accident Analysis</h4>
+                <span class="work-card-link"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M7 17L17 7M9 7h8v8" /></svg
+                ></span>
+              </div>
+              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <p>
+                Maps and analyzes traffic accident data so authorities can spot
+                risk patterns and act on road safety, built on the Geotajak
+                WebGIS core with full OGC compliance.
+              </p>
+              <div class="work-card-tags">
+                <span class="work-card-tag">OGC · WMS/WFS</span
+                ><span class="work-card-tag">Multi-layer search</span
+                ><span class="work-card-tag">RBAC</span>
+              </div>
+            </a>
+
+            <a
+              class="work-card reveal"
+              href="https://geotajak.ir/products/drilling"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="work-card-top">
+                <h4>Drilling Management</h4>
+                <span class="work-card-link"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M7 17L17 7M9 7h8v8" /></svg
+                ></span>
+              </div>
+              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <p>
+                Digitizes the permit process for urban drilling and excavation,
+                tracking operations on the map in real time to stop utility
+                networks from overlapping.
+              </p>
+              <div class="work-card-tags">
+                <span class="work-card-tag">Real-time monitoring</span
+                ><span class="work-card-tag">Digital permits</span>
+              </div>
+            </a>
+
+            <a
+              class="work-card reveal"
+              href="https://geotajak.ir/products/fms"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="work-card-top">
+                <h4>Fleet Management (FMS)</h4>
+                <span class="work-card-link"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M7 17L17 7M9 7h8v8" /></svg
+                ></span>
+              </div>
+              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <p>
+                Real-time GPS tracking and fleet control for Shiraz Municipality
+                — live vehicle positions, driver &amp; shift management, and
+                smart alerts.
+              </p>
+              <div class="work-card-tags">
+                <span class="work-card-tag">Live GPS</span
+                ><span class="work-card-tag">Fleet ops</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <div class="container section-inner">
+          <div class="contact-panel">
+            <div class="contact-grid">
+              <div class="reveal">
+                <div class="eyebrow">Contact</div>
+                <h2 class="contact-title">
+                  Let's build something worth putting on the map.
+                </h2>
+                <p class="lede">
+                  Open to front-end and WebGIS roles — reach out by email or
+                  phone, or send a message on LinkedIn.
+                </p>
+              </div>
+
+              <div class="contact-list reveal">
+                <a class="contact-row" href="mailto:msr26.ir@gmail.com">
+                  <div class="contact-row-left">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3 7l9 6 9-6" />
+                    </svg>
+                    <div>
+                      <span class="contact-row-label">Email</span
+                      ><span class="contact-row-value">msr26.ir@gmail.com</span>
+                    </div>
+                  </div>
+                  <span class="contact-row-arrow"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ></span>
+                </a>
+                <a class="contact-row" href="tel:+989220699379">
+                  <div class="contact-row-left">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"
+                      />
+                    </svg>
+                    <div>
+                      <span class="contact-row-label">Phone</span
+                      ><span class="contact-row-value">+98 922 069 9379</span>
+                    </div>
+                  </div>
+                  <span class="contact-row-arrow"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ></span>
+                </a>
+                <a
+                  class="contact-row"
+                  href="https://www.linkedin.com/in/mojtaba-sajadfar"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <div class="contact-row-left">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"
+                      />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                    <div>
+                      <span class="contact-row-label">LinkedIn</span
+                      ><span class="contact-row-value">mojtaba-sajadfar</span>
+                    </div>
+                  </div>
+                  <span class="contact-row-arrow"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ></span>
+                </a>
+                <div class="contact-row">
+                  <div class="contact-row-left">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <div>
+                      <span class="contact-row-label">Location</span
+                      ><span class="contact-row-value"
+                        >Yazd, Islamic Republic Of IRAN</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div
+        class="container footer-brand"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+        "
+      >
+        <div class="footer-brand">
+          <img src="logo.png" alt="" /> © <span id="year"></span> Mojtaba
+          Sajadfar
+        </div>
+        <div class="footer-tag">
+          Built layer by layer, like everything else.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Geometric plexus background, nodes confined to the Islamic Republic Of IRAN outline
+      (function () {
+        const canvas = document.getElementById("plexus");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        let w,
+          h,
+          dpr,
+          nodes = [];
+        const LINK_DIST = 130;
+        const COLORS = ["255,210,63", "222,164,4", "255,106,61"];
+
+        // Same points as the #iranMap SVG path, viewBox 560x460 (real Islamic Republic Of IRAN boundary, simplified)
+        const IRAN_POLY = [
+          [285.6, 88.1],
+          [309.4, 82.8],
+          [328.7, 67.3],
+          [346.8, 68.1],
+          [358.7, 63.1],
+          [377.9, 65.6],
+          [407.9, 79.3],
+          [429.5, 82.3],
+          [460.4, 106.2],
+          [480.6, 107.2],
+          [483.0, 130.0],
+          [472.0, 163.7],
+          [464.5, 183.4],
+          [476.3, 187.4],
+          [464.7, 202.2],
+          [473.6, 223.9],
+          [475.7, 241.0],
+          [496.2, 245.6],
+          [498.4, 263.0],
+          [473.9, 287.6],
+          [487.3, 301.8],
+          [498.2, 318.2],
+          [524.1, 330.1],
+          [524.8, 353.9],
+          [537.8, 358.3],
+          [540.0, 370.8],
+          [500.9, 384.8],
+          [490.7, 416.2],
+          [439.8, 408.0],
+          [410.3, 401.8],
+          [379.7, 398.3],
+          [368.2, 365.1],
+          [355.2, 360.3],
+          [334.4, 365.1],
+          [307.1, 378.2],
+          [274.0, 369.3],
+          [246.7, 348.5],
+          [220.7, 340.7],
+          [202.6, 315.1],
+          [182.6, 279.0],
+          [168.0, 283.3],
+          [150.8, 274.4],
+          [140.7, 284.9],
+          [125.7, 270.7],
+          [125.5, 256.3],
+          [116.8, 256.3],
+          [121.3, 236.7],
+          [107.3, 216.1],
+          [74.1, 201.3],
+          [55.4, 175.5],
+          [61.7, 154.4],
+          [75.3, 145.1],
+          [73.3, 129.3],
+          [55.5, 121.1],
+          [38.0, 88.8],
+          [23.2, 67.1],
+          [28.5, 58.8],
+          [20.0, 27.7],
+          [38.5, 20.0],
+          [42.8, 30.2],
+          [56.5, 42.7],
+          [75.1, 46.3],
+          [84.9, 45.5],
+          [116.8, 25.5],
+          [127.0, 23.5],
+          [135.0, 31.5],
+          [125.6, 44.9],
+          [142.5, 59.1],
+          [149.2, 57.7],
+          [157.8, 77.7],
+          [183.5, 83.3],
+          [202.3, 96.9],
+          [240.8, 101.6],
+          [283.1, 94.4],
+        ];
+        const POLY_W = 560,
+          POLY_H = 460;
+
+        function pointInPoly(x, y, poly) {
+          let inside = false;
+          for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+            const xi = poly[i][0],
+              yi = poly[i][1];
+            const xj = poly[j][0],
+              yj = poly[j][1];
+            const intersect =
+              yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
+            if (intersect) inside = !inside;
+          }
+          return inside;
+        }
+
+        function getTransform() {
+          const scale = Math.min(w / POLY_W, h / POLY_H);
+          const offX = (w - POLY_W * scale) / 2;
+          const offY = (h - POLY_H * scale) / 2;
+          return { scale, offX, offY };
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const { scale, offX, offY } = getTransform();
+          const scaledPoly = IRAN_POLY.map(([x, y]) => [
+            x * scale + offX,
+            y * scale + offY,
+          ]);
+          const count = Math.round((POLY_W * scale * POLY_H * scale) / 4200);
+          nodes = [];
+          let tries = 0;
+          while (nodes.length < count && tries < count * 30) {
+            tries++;
+            const rx = offX + Math.random() * POLY_W * scale;
+            const ry = offY + Math.random() * POLY_H * scale;
+            if (pointInPoly(rx, ry, scaledPoly)) {
+              nodes.push({
+                x: rx,
+                y: ry,
+                vx: (Math.random() - 0.5) * 0.2,
+                vy: (Math.random() - 0.5) * 0.2,
+                r: Math.random() * 1.3 + 0.6,
+                c: COLORS[Math.floor(Math.random() * COLORS.length)],
+              });
+            }
+          }
+          canvas._scaledPoly = scaledPoly;
+        }
+
+        function step() {
+          ctx.clearRect(0, 0, w, h);
+          const poly = canvas._scaledPoly;
+          for (const n of nodes) {
+            const nx = n.x + n.vx,
+              ny = n.y + n.vy;
+            if (pointInPoly(nx, ny, poly)) {
+              n.x = nx;
+              n.y = ny;
+            } else {
+              n.vx *= -1;
+              n.vy *= -1;
+            }
+          }
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i],
+                b = nodes[j];
+              const dx = a.x - b.x,
+                dy = a.y - b.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < LINK_DIST) {
+                ctx.strokeStyle = `rgba(${a.c},${(1 - dist / LINK_DIST) * 0.24})`;
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          for (const n of nodes) {
+            ctx.fillStyle = `rgba(${n.c},0.85)`;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (!reduceMotion) requestAnimationFrame(step);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        step();
+      })();
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Mobile menu
+      const navToggle = document.getElementById("navToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      navToggle.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }),
+      );
+
+      // Scroll-spy nav
+      const sections = ["about", "experience", "work", "contact"].map((id) =>
+        document.getElementById(id),
+      );
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((l) => l.classList.remove("active"));
+              const match = document.querySelector(
+                '.nav-links a[href="#' + entry.target.id + '"]',
+              );
+              if (match) match.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-45% 0px -45% 0px" },
+      );
+      sections.forEach((s) => s && spyObserver.observe(s));
+
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(
+                () => entry.target.classList.add("is-visible"),
+                (i % 3) * 90,
+              );
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Layers panel stagger trigger
+      const layersPanel = document.getElementById("layersPanel");
+      const layersObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              entry.target
+                .querySelectorAll(".layer-item")
+                .forEach((item, i) => {
+                  item.style.transitionDelay = i * 40 + "ms";
+                });
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      if (layersPanel) layersObserver.observe(layersPanel);
+
+      // Stat count-up
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const statEls = document.querySelectorAll(".stat-num");
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.count, 10);
+            if (reduceMotion) {
+              el.textContent = target;
+              statObserver.unobserve(el);
+              return;
+            }
+            let start = null;
+            const duration = 1100;
+            function step(ts) {
+              if (!start) start = ts;
+              const progress = Math.min((ts - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.round(eased * target);
+              if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            statObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.4 },
+      );
+      statEls.forEach((el) => statObserver.observe(el));
+
+      // Page-wide cursor glow
+
+      // Hero rotator — cycles through hands-on GIS capabilities
+      const rotatorWord = document.getElementById("rotatorWord");
+      const rotatorPhrases = [
+        "OGC Web Services",
+        "Live GPS Tracking",
+        "OpenLayers 3D",
+        "Progressive Web Apps",
+      ];
+      if (rotatorWord && !reduceMotion) {
+        let ri = 0;
+        setInterval(() => {
+          rotatorWord.classList.add("swap");
+          setTimeout(() => {
+            ri = (ri + 1) % rotatorPhrases.length;
+            rotatorWord.textContent = rotatorPhrases[ri];
+            rotatorWord.classList.remove("swap");
+          }, 350);
+        }, 2600);
+      }
+    </script>
+  </body>
+</html>
