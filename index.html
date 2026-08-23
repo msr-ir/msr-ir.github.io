@@ -8,15 +8,18 @@
       name="description"
       content="Mojtaba Sajadfar — Front-End Developer specializing in WebGIS platforms, PWAs, and spatial data interfaces. Six years building mapping products for municipalities and national data programs. Based in Yazd, Islamic Republic Of Iran."
     />
-    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <style>
       /* ---------- Reset ---------- */
+      @font-face {
+        font-family: "Operator Mono";
+        src: url("./assets/Operator Mono Medium Italic.ttf") format("truetype");
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+      }
       *,
       *::before,
       *::after {
@@ -99,9 +102,9 @@
           var(--bg-elevated-a)
         );
 
-        --font-display: "Space Grotesk", sans-serif;
-        --font-body: "Inter", sans-serif;
-        --font-mono: "JetBrains Mono", monospace;
+        --font-display: "Operator Mono", sans-serif;
+        --font-body: "Operator Mono", sans-serif;
+        --font-mono: "Operator Mono", monospace;
 
         --space-2: 8px;
         --space-3: 16px;
@@ -1805,7 +1808,7 @@
 
     <header class="nav">
       <div class="container nav-inner">
-        <a href="#hero" class="brand"><img src="logo.png" alt="MSR" /> MSR</a>
+        <a href="#hero" class="brand"><img src="./assets/logo.png" alt="MSR" /> MSR</a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
@@ -1843,7 +1846,7 @@
       <section class="hero" id="hero">
         <div class="hero-bg">
           <img
-            src="logo.png"
+            src="./assets/logo.png"
             alt=""
             class="hero-watermark"
             aria-hidden="true"
@@ -1888,8 +1891,8 @@
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
                 </a>
-                <a href="Mojtaba_Sajadfar.pdf" class="btn btn-ghost" download>
-                  Download CV
+                <a href="./assets/Mojtaba_Sajadfar.pdf" class="btn btn-ghost" download>
+                  Download Resume
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -2276,9 +2279,10 @@
 
               <div class="tl-products">
                 <span class="tl-product">Geotajak3</span>
-                <span class="tl-product">Geoportal</span>
+                <span class="tl-product">Accident Analysis</span>
                 <span class="tl-product">FMS</span>
                 <span class="tl-product">Data Catalog Platform</span>
+                <span class="tl-product">Drilling Management</span>
               </div>
 
               <div class="tl-modules">
@@ -2359,14 +2363,14 @@
               <div
                 class="work-card-media"
                 data-gallery-title="Yooz — Workforce Attendance Mobile App"
-                data-gallery='["./images/yooz-1.webp","./images/yooz-2.webp","./images/yooz-3.webp","./images/yooz-4.webp","./images/yooz-5.webp","./images/yooz-6.webp","./images/yooz-7.webp","./images/yooz-8.webp"]'
+                data-gallery='["./assets/images/yooz-1.webp","./assets/images/yooz-2.webp","./assets/images/yooz-3.webp","./assets/images/yooz-4.webp","./assets/images/yooz-5.webp","./assets/images/yooz-6.webp","./assets/images/yooz-7.webp","./assets/images/yooz-8.webp","./assets/images/yooz-9.webp","./assets/images/yooz-10.webp","./assets/images/yooz-11.webp"]'
               >
                 <img
-                  src="./images/yooz-1.webp"
+                  src="./assets/images/yooz-1.webp"
                   alt="Yooz — Workforce Attendance Mobile App preview"
                   loading="lazy"
                 />
-                <span class="work-card-media-count">8 photos</span>
+                <span class="work-card-media-count">11 photos</span>
                 <span class="work-card-media-badge"
                   ><svg
                     viewBox="0 0 24 24"
@@ -2383,25 +2387,14 @@
             </div>
           </div>
 
-          <a
+          <div
             class="work-card work-card--featured reveal"
-            href="https://geotajak.ir/products/geotajak"
-            target="_blank"
             rel="noopener"
           >
             <div class="work-card-top">
               <h4>Geotajak3</h4>
-              <span class="work-card-link"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M7 17L17 7M9 7h8v8" /></svg
-              ></span>
             </div>
-            <span class="role-badge">Front-end dev &amp; maintenance</span>
+            <span class="role-badge">Front-end developer &amp; maintenance</span>
             <p>
               An open-source WebGIS core for organizations managing large
               volumes of geographic data — vector/raster layers, satellite
@@ -2440,7 +2433,7 @@
                 >
               </div> -->
             </div>
-          </a>
+          </div>
           <div class="work-grid">
             <div class="work-card work-card--pkg work-card--featured reveal">
               <div class="work-card-top">
@@ -2474,10 +2467,10 @@
                 <div
                   class="work-card-media"
                   data-gallery-title="geotajak-sdk"
-                  data-gallery='["./images/geotajak-sdk-1.webp","./images/geotajak-sdk-2.webp","./images/geotajak-sdk-3.webp"]'
+                  data-gallery='["./assets/images/geotajak-sdk-1.webp","./assets/images/geotajak-sdk-2.webp","./assets/images/geotajak-sdk-3.webp"]'
                 >
                   <img
-                    src="./images/geotajak-sdk-1.webp"
+                    src="./assets/images/geotajak-sdk-1.webp"
                     alt="geotajak-sdk preview"
                     loading="lazy"
                   />
@@ -2497,82 +2490,16 @@
                 </div>
               </div>
             </div>
-            <a
+            
+            <div
               class="work-card reveal"
-              href="https://geotajak.ir/products/geoportal"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="work-card-top">
-                <h4>GeoPortal</h4>
-                <span class="work-card-link"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M9 7h8v8" /></svg
-                ></span>
-              </div>
-              <span class="role-badge">Front-end dev &amp; maintenance</span>
-              <p>
-                A public-facing web mapping platform, similar in spirit to
-                Google Maps or map.ir, that gives citizens map search,
-                measurement tools, panorama imagery, and routing — no GIS
-                background required.
-              </p>
-              <div class="work-card-footer">
-                <div class="work-card-tags">
-                  <span class="work-card-tag">Responsive</span
-                  ><span class="work-card-tag">Routing &amp; search</span
-                  ><span class="work-card-tag">Panorama</span>
-                </div>
-                <!-- <div
-                  class="work-card-media"
-                  data-gallery-title="GeoPortal"
-                  data-gallery='["https://picsum.photos/seed/geoportal-1/900/600","https://picsum.photos/seed/geoportal-2/900/600","https://picsum.photos/seed/geoportal-3/900/600"]'
-                >
-                  <img
-                    src="https://picsum.photos/seed/geoportal-1/900/600"
-                    alt="GeoPortal preview"
-                    loading="lazy"
-                  />
-                  <span class="work-card-media-count">3 photos</span>
-                  <span class="work-card-media-badge"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <rect x="3" y="3" width="18" height="18" rx="2" />
-                      <circle cx="8.5" cy="8.5" r="1.5" />
-                      <path d="M21 15l-5-5L5 21" /></svg
-                    >Gallery</span
-                  >
-                </div> -->
-              </div>
-            </a>
-            <a
-              class="work-card reveal"
-              href="https://geotajak.ir/products/data-catalog"
-              target="_blank"
+              
               rel="noopener"
             >
               <div class="work-card-top">
                 <h4>Data Catalog Platform</h4>
-                <span class="work-card-link"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M9 7h8v8" /></svg
-                ></span>
               </div>
-              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <span class="role-badge">Front-end developer &amp; maintenance</span>
               <p>
                 A national-scale hub for searching, previewing, and downloading
                 spatial datasets published by government and organizational data
@@ -2609,24 +2536,15 @@
                   >
                 </div> -->
               </div>
-            </a>
-            <a
+            </div>
+            <div
               class="work-card reveal"
-              href="https://geotajak.ir/products/accident"
-              target="_blank"
+              
               rel="noopener"
             >
               <div class="work-card-top">
                 <h4>Accident Analysis</h4>
-                <span class="work-card-link"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M9 7h8v8" /></svg
-                ></span>
+               
               </div>
               <span class="role-badge">Front-end dev &amp; maintenance</span>
               <p>
@@ -2666,27 +2584,17 @@
                   >
                 </div> -->
               </div>
-            </a>
+            </div>
 
-            <a
+            <div
               class="work-card reveal"
-              href="https://geotajak.ir/products/drilling"
-              target="_blank"
+              
               rel="noopener"
             >
               <div class="work-card-top">
                 <h4>Drilling Management</h4>
-                <span class="work-card-link"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M9 7h8v8" /></svg
-                ></span>
               </div>
-              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <span class="role-badge">Front-end developer</span>
               <p>
                 Digitizes the permit process for urban drilling and excavation,
                 tracking operations on the map in real time to catch and prevent
@@ -2722,27 +2630,18 @@
                   >
                 </div> -->
               </div>
-            </a>
+            </div>
 
-            <a
+            <div
               class="work-card reveal"
-              href="https://geotajak.ir/products/fms"
-              target="_blank"
+              
               rel="noopener"
             >
               <div class="work-card-top">
                 <h4>Fleet Management (FMS)</h4>
-                <span class="work-card-link"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M9 7h8v8" /></svg
-                ></span>
+               
               </div>
-              <span class="role-badge">Front-end dev &amp; maintenance</span>
+              <span class="role-badge">Front-end developer</span>
               <p>
                 Real-time GPS tracking and fleet control for Shiraz
                 Municipality, built on the Traccar platform — live vehicle
@@ -2779,7 +2678,7 @@
                   >
                 </div> -->
               </div>
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -2919,11 +2818,11 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img src="logo.png" alt="" />
+          <img src="./assets/logo.png" alt="" />
           <span>© <span id="year"></span> Mojtaba Sajadfar</span>
         </div>
         <div class="footer-tag">
-          Built layer by layer, like everything else.
+          All rights reserved.
         </div>
       </div>
     </footer>
