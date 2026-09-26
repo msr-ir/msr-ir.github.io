@@ -8,16 +8,20 @@
       name="description"
       content="Mojtaba Sajadfar — Front-End Developer specializing in WebGIS platforms, PWAs, and spatial data interfaces. Six years building mapping products for municipalities and national data programs. Based in Yazd, Islamic Republic Of Iran."
     />
-    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="icon" type="image/png" href="./assets/msr-ir.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
       /* ---------- Reset ---------- */
       @font-face {
-        font-family: "Operator Mono";
-        src: url("./assets/Operator Mono Medium Italic.ttf") format("truetype");
-        font-weight: 500;
-        font-style: italic;
+        font-family: "Vazirmatn Operator Mono";
+        src: url("./assets/vazirmatn-operator_mono.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
         font-display: swap;
       }
       *,
@@ -102,9 +106,9 @@
           var(--bg-elevated-a)
         );
 
-        --font-display: "Operator Mono", sans-serif;
-        --font-body: "Operator Mono", sans-serif;
-        --font-mono: "Operator Mono", monospace;
+        --font-display: "Vazirmatn Operator Mono", "Vazirmatn", sans-serif;
+        --font-body: "Vazirmatn Operator Mono", "Vazirmatn", sans-serif;
+        --font-mono: "Vazirmatn Operator Mono", "Vazirmatn", monospace;
 
         --space-2: 8px;
         --space-3: 16px;
@@ -117,6 +121,62 @@
         --container: 1180px;
         --radius: 14px;
         --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
+      }
+
+      /* ---------- Persian / RTL mode ---------- */
+      html.lang-fa body {
+        direction: rtl;
+      }
+      html.lang-fa [data-fa] {
+        font-family: var(--font-display);
+      }
+      html.lang-fa .eyebrow,
+      html.lang-fa .layer-group-title,
+      html.lang-fa .section-divider-label {
+        letter-spacing: 0;
+      }
+      html.lang-fa [dir="ltr"],
+      html.lang-fa .keep-ltr {
+        direction: ltr;
+        unicode-bidi: embed;
+      }
+      /* Terminal always reads like a terminal: prompt on the left, output left-aligned */
+      html.lang-fa .hero-terminal {
+        direction: ltr;
+        text-align: left;
+      }
+      /* Mirror the experience timeline's spine and dots to the right in RTL */
+      html.lang-fa .timeline {
+        border-left: none;
+        border-right: 1px solid var(--border-strong);
+        padding-left: 0;
+        padding-right: var(--space-5);
+      }
+      html.lang-fa .tl-node::before {
+        left: auto;
+        right: calc(-1 * var(--space-5) - 5px);
+      }
+      /* Directional arrows point right in LTR — mirror them in RTL so
+         "view work" and contact-row arrows point forward (left). */
+      html.lang-fa .btn-primary svg,
+      html.lang-fa .contact-row-arrow svg {
+        transform: scaleX(-1);
+      }
+      /* Hover nudge follows the arrow: outward to the left in RTL. */
+      html.lang-fa .contact-row {
+        transition: padding-right 0.25s var(--ease);
+      }
+      html.lang-fa a.contact-row:hover {
+        padding-left: 4px;
+        padding-right: 10px;
+      }
+      html.lang-fa a.contact-row:hover .contact-row-arrow {
+        transform: translateX(-3px);
+      }
+
+      p {
+        text-align: justify;
+        text-justify: inter-word;
       }
 
       body {
@@ -314,7 +374,7 @@
       .lede {
         color: var(--text-muted);
         font-size: 1.05rem;
-        max-width: 56ch;
+        /* max-width: 56ch; */
       }
 
       /* skip link */
@@ -456,6 +516,28 @@
         display: flex;
         align-items: center;
         gap: var(--space-4);
+      }
+      .lang-toggle {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--gold-bright);
+        border: 1px solid var(--gold-line);
+        background: var(--gold-faint);
+        border-radius: 999px;
+        padding: 7px 13px;
+        line-height: 1;
+        transition:
+          border-color 0.2s var(--ease),
+          background 0.2s var(--ease);
+      }
+      .lang-toggle:hover {
+        border-color: var(--gold);
+        background: var(--gold-dim);
+      }
+      .lang-toggle-mobile {
+        margin-top: var(--space-2);
       }
       .nav-toggle {
         display: none;
@@ -1150,7 +1232,7 @@
       }
       .flagship p {
         color: var(--text-muted);
-        max-width: 62ch;
+        /* max-width: 62ch; */
         margin-bottom: var(--space-4);
       }
       .stack-tags {
@@ -1186,6 +1268,45 @@
         grid-template-columns: repeat(3, 1fr);
         gap: var(--space-4);
         grid-auto-flow: dense;
+      }
+      /* Two-up grid for standalone personal projects that sit beside the flagship */
+      .personal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-4);
+      }
+      @media (max-width: 620px) {
+        .personal-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* ---------- Divider between personal projects and company/client work ---------- */
+      .section-divider {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin: var(--space-2) 0 var(--space-6);
+      }
+      .section-divider-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold-line),
+          transparent
+        );
+      }
+      .section-divider-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        white-space: nowrap;
       }
       .work-card {
         display: flex;
@@ -1519,11 +1640,16 @@
         overflow: hidden;
         border: 1px solid var(--gold-line);
         background: var(--bg-elevated);
+        /* Keep the slider math LTR even when the page is RTL (lang-fa):
+           in RTL, flex items lay out right-to-left and
+           translateX(-100%) jumps to a blank area + prev/next feel swapped. */
+        direction: ltr;
       }
       .gallery-track {
         display: flex;
         transition: transform 0.5s var(--ease);
         touch-action: pan-y;
+        direction: ltr;
       }
       .gallery-slide {
         flex: 0 0 100%;
@@ -1591,6 +1717,7 @@
         overflow-x: auto;
         padding-bottom: 4px;
         scrollbar-width: thin;
+        direction: ltr;
       }
       .gallery-thumbs::-webkit-scrollbar {
         height: 5px;
@@ -1808,24 +1935,40 @@
 
     <header class="nav">
       <div class="container nav-inner">
-        <a href="#hero" class="brand"><img src="./assets/logo.png" alt="MSR" /> MSR</a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
+        <a href="#hero" class="brand"
+          ><img src="./assets/msr-ir.png" alt="MSR" /> MSR</a
+        >
+        <nav
+          class="nav-links"
+          aria-label="Primary"
+          data-aria-label-fa="ناوبری اصلی"
+        >
+          <a href="#about" data-fa="درباره من">About</a>
+          <a href="#experience" data-fa="سوابق کاری">Experience</a>
+          <a href="#work" data-fa="نمونه‌کارها">Work</a>
+          <a href="#contact" data-fa="تماس">Contact</a>
         </nav>
         <div class="nav-cta">
+          <button
+            class="lang-toggle"
+            id="langToggle"
+            aria-label="Switch to Persian"
+            type="button"
+          >
+            FA
+          </button>
           <a
             href="mailto:msr26.ir@gmail.com"
             class="btn btn-ghost"
             style="padding: 9px 16px"
-            >Say hello</a
+            data-fa="گفت‌وگو کنیم"
+            >Let's talk</a
           >
           <button
             class="nav-toggle"
             id="navToggle"
             aria-label="Open menu"
+            data-aria-label-fa="باز کردن منو"
             aria-expanded="false"
           >
             <span></span><span></span><span></span>
@@ -1835,10 +1978,18 @@
     </header>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-fa="درباره من">About</a>
+      <a href="#experience" data-fa="سوابق کاری">Experience</a>
+      <a href="#work" data-fa="نمونه‌کارها">Work</a>
+      <a href="#contact" data-fa="تماس">Contact</a>
+      <button
+        class="lang-toggle lang-toggle-mobile"
+        id="langToggleMobile"
+        aria-label="Switch to Persian"
+        type="button"
+      >
+        FA
+      </button>
     </div>
 
     <main id="main">
@@ -1846,7 +1997,7 @@
       <section class="hero" id="hero">
         <div class="hero-bg">
           <img
-            src="./assets/logo.png"
+            src="./assets/msr-ir.png"
             alt=""
             class="hero-watermark"
             aria-hidden="true"
@@ -1856,32 +2007,43 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy hero-fade-in">
-              <div class="hero-eyebrow">Front-End Developer</div>
-              <h1 class="hero-title">
+              <div class="hero-eyebrow" data-fa="توسعه‌دهنده‌ی فرانت‌اند">
+                Front-End Developer
+              </div>
+              <h1
+                class="hero-title"
+                data-fa-html='<span class="title-line title-line-1"><span class="last">مج</span>تبی</span><span class="title-line title-line-2">سجاد<span class="last">فر</span></span>'
+              >
                 <span class="title-line title-line-1"
                   ><span class="last">Moj</span>taba</span
                 ><span class="title-line title-line-2"
                   >Saj<span class="last">adfar</span></span
                 >
               </h1>
-              <p class="hero-role">
-                I turn spatial data into interfaces people can actually
-                navigate.
+              <p
+                class="hero-role"
+                data-fa="داده‌های مکانی را به رابط‌هایی تبدیل می‌کنم که کاربران واقعاً از کار با آن‌ها لذت می‌برند."
+              >
+                I turn spatial data into interfaces people genuinely enjoy
+                using.
               </p>
-              <p class="hero-desc">
+              <p
+                class="hero-desc"
+                data-fa="شش سال تجربه در ساخت پلتفرم‌های WebGIS، اپلیکیشن‌های وب پیشرونده (PWA) و ماژول‌های اختصاصی OpenLayers — از سامانه‌های ناوگان شهرداری تا سکوهای ملی داده‌ی باز."
+              >
                 Six years building WebGIS platforms, PWAs, and custom OpenLayers
                 modules — from municipal fleet systems to national open-data
                 catalogs.
               </p>
               <div class="hero-rotator" aria-live="polite">
-                <span>Hands-on with</span>
+                <span data-fa="تجربه‌ی عملی با">Hands-on with</span>
                 <span class="hero-rotator-word" id="rotatorWord"
                   >OGC Web Services</span
                 >
               </div>
               <div class="hero-actions">
                 <a href="#work" class="btn btn-primary">
-                  View work
+                  <span data-fa="مشاهده‌ی نمونه‌کارها">View work</span>
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -1891,8 +2053,14 @@
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
                 </a>
-                <a href="./assets/Mojtaba_Sajadfar.pdf" class="btn btn-ghost" download>
-                  Download Resume
+                <a
+                  href="./assets/Mojtaba_Sajadfar_EN.pdf"
+                  class="btn btn-ghost"
+                  download
+                  id="resumeLink"
+                  data-href-fa="./assets/Mojtaba_Sajadfar_FA.pdf"
+                >
+                  <span data-fa="دانلود رزومه">Download Resume</span>
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -1915,11 +2083,15 @@
                   />
                   <circle cx="12" cy="10" r="2.5" />
                 </svg>
-                Yazd, Islamic Republic Of Iran
+                <span data-fa="یزد، ایران">Yazd, Islamic Republic Of Iran</span>
               </div>
             </div>
 
-            <div class="hero-terminal" aria-label="Who am I — terminal">
+            <div
+              class="hero-terminal"
+              aria-label="Who am I — terminal"
+              data-aria-label-fa="پایانه‌ی معرفی"
+            >
               <div class="term-bar">
                 <span class="term-dot term-dot-r"></span>
                 <span class="term-dot term-dot-y"></span>
@@ -1962,11 +2134,13 @@
         <div class="container section-inner">
           <div class="about-grid">
             <div class="about-text reveal">
-              <div class="eyebrow">About</div>
-              <h2 class="section-title">
+              <div class="eyebrow" data-fa="درباره من">About</div>
+              <h2 class="section-title" data-fa="از مختصات خام تا محصول نهایی.">
                 From raw coordinates to shipped product.
               </h2>
-              <p>
+              <p
+                data-fa="توسعه‌دهنده‌ی فرانت‌اند ساکن یزد هستم و در زمینه‌ی پلتفرم‌های WebGIS و اپلیکیشن‌های وب پیشرونده (PWA) تخصص دارم. طی شش سال گذشته در شرکت سافا، پلتفرم‌های نقشه‌محور با عملکرد بالا برای شهرداری‌ها و برنامه‌های ملی حوزه‌ی داده ساخته و نگهداری کرده‌ام — با یکپارچه‌سازی داده‌های مکانی، سفارشی‌سازی کتابخانه‌های متن‌باز GIS و تبدیل داده‌های جغرافیایی درهم‌ریخته به رابط‌هایی که کاربران واقعاً بتوانند در آن‌ها پیمایش کنند."
+              >
                 I'm a Front-End Developer based in Yazd, Islamic Republic Of
                 Iran, specializing in WebGIS applications and progressive web
                 apps. For the past six years at Saafaa I've built and maintained
@@ -1975,34 +2149,48 @@
                 open-source GIS libraries, and turning messy geographic datasets
                 into interfaces people can actually navigate.
               </p>
-              <p>
+              <p
+                data-fa="خارج از پروژه‌های سازمانی، محصولات فول‌استک را به‌صورت مستقل، از فرانت‌اند تا بک‌اند، طراحی و عرضه می‌کنم — از جمله Iranzamin، یک راهنمای گردشگری فول‌استک با دیزاین‌سیستمی اختصاصی الهام‌گرفته از هنر هخامنشی و ایران باستان."
+              >
                 Outside client work, I design and ship full-stack products on my
-                own, end to end — from database schema to final UI, including
-                Yooz, a complete attendance and workforce platform.
+                own, end to end — from front-end to back-end, including
+                Iranzamin, a full-stack tourism guide built around a custom
+                design system inspired by Achaemenid art and ancient Iran.
               </p>
 
               <div class="stat-row">
                 <div class="stat">
                   <div class="stat-num" data-count="6">0</div>
-                  <div class="stat-label">Years in WebGIS</div>
+                  <div class="stat-label" data-fa="سال تجربه در WebGIS">
+                    Years in WebGIS
+                  </div>
                 </div>
                 <div class="stat">
                   <div class="stat-num" data-count="9">0</div>
-                  <div class="stat-label">Modules &amp; platforms shipped</div>
+                  <div class="stat-label" data-fa="ماژول‌ها و پلتفرم‌های عرضه‌شده">
+                    Modules &amp; platforms shipped
+                  </div>
                 </div>
                 <div class="stat">
                   <div class="stat-num" data-count="6">0</div>
-                  <div class="stat-label">Live products below</div>
+                  <div class="stat-label" data-fa="محصولات فعال در ادامه">
+                    Live products below
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="layers-panel reveal" id="layersPanel">
               <div class="layers-head">
-                Skills — active layers <span class="dot"></span>
+                <span data-fa="مهارت‌ها — لایه‌های فعال"
+                  >Skills — active layers</span
+                >
+                <span class="dot"></span>
               </div>
               <div class="layer-group">
-                <div class="layer-group-title">Markup &amp; style</div>
+                <div class="layer-group-title" data-fa="نشانه‌گذاری و استایل">
+                  Markup &amp; style
+                </div>
                 <div class="layer-items">
                   <span class="layer-item"
                     ><span class="toggle brand"
@@ -2054,7 +2242,9 @@
                 </div>
               </div>
               <div class="layer-group">
-                <div class="layer-group-title">Languages &amp; frameworks</div>
+                <div class="layer-group-title" data-fa="زبان‌ها و فریم‌ورک‌ها">
+                  Languages &amp; frameworks
+                </div>
                 <div class="layer-items">
                   <span class="layer-item"
                     ><span class="toggle brand"
@@ -2091,7 +2281,7 @@
                 </div>
               </div>
               <div class="layer-group">
-                <div class="layer-group-title">Geospatial</div>
+                <div class="layer-group-title" data-fa="فناوری‌های مکانی">Geospatial</div>
                 <div class="layer-items">
                   <span class="layer-item"
                     ><span class="toggle brand"
@@ -2120,7 +2310,9 @@
                 </div>
               </div>
               <div class="layer-group">
-                <div class="layer-group-title">Backend &amp; DevOps</div>
+                <div class="layer-group-title" data-fa="بک‌اند و DevOps">
+                  Backend &amp; DevOps
+                </div>
                 <div class="layer-items">
                   <span class="layer-item"
                     ><span class="toggle brand"
@@ -2173,7 +2365,7 @@
                 </div>
               </div>
               <div class="layer-group">
-                <div class="layer-group-title">Workflow</div>
+                <div class="layer-group-title" data-fa="گردش‌کار">Workflow</div>
                 <div class="layer-items">
                   <span class="layer-item"
                     ><span class="toggle brand"
@@ -2208,7 +2400,10 @@
                 </div>
               </div>
               <div class="layer-group">
-                <div class="layer-group-title">
+                <div
+                  class="layer-group-title"
+                  data-fa="به‌کاررفته در محصولات GIS"
+                >
                   Applied on live GIS products
                 </div>
                 <div class="layer-items">
@@ -2239,7 +2434,7 @@
                         <path
                           d="M10.3 11V9.6a1.7 1.7 0 0 1 3.4 0V11"
                         /></svg></span
-                    >Role-based access</span
+                    ><span data-fa="دسترسی مبتنی بر نقش">Role-based access</span></span
                   >
                   <span class="layer-item"
                     ><span class="toggle"
@@ -2247,7 +2442,7 @@
                         <polyline points="3 8 3 20 21 20 21 8" />
                         <path d="M3 8 7 3h10l4 5" />
                         <path d="M8 12h3l1 2h2l1-2h3" /></svg></span
-                    >Cartable workflows</span
+                    ><span data-fa="گردش‌کار Cartable">Cartable workflows</span></span
                   >
                 </div>
               </div>
@@ -2260,17 +2455,28 @@
       <section class="section" id="experience">
         <div class="container section-inner">
           <div class="reveal" style="margin-bottom: var(--space-6)">
-            <div class="eyebrow">Experience</div>
-            <h2 class="section-title">Where I've built.</h2>
+            <div class="eyebrow" data-fa="سوابق کاری">Experience</div>
+            <h2 class="section-title" data-fa="محصولاتی که ساخته‌ام.">
+              Where I've built.
+            </h2>
           </div>
 
           <div class="timeline">
             <div class="tl-node reveal">
               <div class="tl-meta">
-                <span class="tl-role">Front-End Developer — Saafaa</span>
-                <span class="tl-period">May 2020 — Present</span>
+                <span
+                  class="tl-role"
+                  data-fa="توسعه‌دهنده‌ی فرانت‌اند — شرکت دانش‌بنیان سافا"
+                  >Front-End Developer — Saafaa</span
+                >
+                <span class="tl-period" data-fa="اردیبهشت ۱۳۹۹ — اکنون"
+                  >May 2020 — Present</span
+                >
               </div>
-              <p class="tl-org">
+              <p
+                class="tl-org"
+                data-fa="شرکتی دانش‌بنیان که اپلیکیشن‌های WebGIS برای جمع‌آوری، اشتراک‌گذاری و پایش داده‌های مکانی می‌سازد؛ روی طیف گسترده‌ای از محصولات آن کار کرده‌ام — از پلتفرم‌های ملی حوزه‌ی داده تا سامانه‌های ناوگان و مدیریت دارایی شهرداری‌ها."
+              >
                 A knowledge-based company building WebGIS applications to
                 gather, share, and monitor spatial data. I've worked across the
                 full product line — from national data platforms to municipal
@@ -2279,28 +2485,50 @@
 
               <div class="tl-products">
                 <span class="tl-product">Geotajak3</span>
-                <span class="tl-product">Accident Analysis</span>
-                <span class="tl-product">FMS</span>
-                <span class="tl-product">Data Catalog Platform</span>
-                <span class="tl-product">Drilling Management</span>
+                <span class="tl-product" data-fa="تحلیل تصادفات"
+                  >Accident Analysis</span
+                >
+                <span class="tl-product" data-fa="مدیریت ناوگان (FMS)"
+                  >FMS</span
+                >
+                <span class="tl-product" data-fa="پلتفرم فهرست داده‌ها"
+                  >Data Catalog Platform</span
+                >
+                <span class="tl-product" data-fa="مدیریت حفاری"
+                  >Drilling Management</span
+                >
               </div>
 
               <div class="tl-modules">
-                <span class="tl-module">3D Map Layers</span>
-                <span class="tl-module">Panorama</span>
+                <span class="tl-module" data-fa="لایه‌های نقشه سه‌بعدی"
+                  >3D Map Layers</span
+                >
+                <span class="tl-module" data-fa="پانوراما">Panorama</span>
                 <span class="tl-module">Cartable</span>
-                <span class="tl-module">Urban Accident Management</span>
-                <span class="tl-module">Green Space Management</span>
-                <span class="tl-module">Asphalt Management</span>
+                <span class="tl-module" data-fa="مدیریت تصادفات شهری"
+                  >Urban Accident Management</span
+                >
+                <span class="tl-module" data-fa="مدیریت فضای سبز"
+                  >Green Space Management</span
+                >
+                <span class="tl-module" data-fa="مدیریت آسفالت"
+                  >Asphalt Management</span
+                >
               </div>
             </div>
 
             <div class="tl-node tl-node--edu reveal">
               <div class="tl-meta">
-                <span class="tl-role">B.Sc. Computer Software Engineering</span>
-                <span class="tl-period">2018 — 2020</span>
+                <span
+                  class="tl-role"
+                  data-fa="کارشناسی مهندسی نرم‌افزار"
+                  >B.Sc. Computer Software Engineering</span
+                >
+                <span class="tl-period" data-fa="بهمن ۱۳۹۶ — بهمن ۱۳۹۸"
+                  >2018 — 2020</span
+                >
               </div>
-              <p class="tl-org">
+              <p class="tl-org" data-fa="دانشگاه امیرکبیر، اراک، ایران">
                 Amirkabir University, Arak, Islamic Republic Of Iran
               </p>
             </div>
@@ -2312,90 +2540,417 @@
       <section class="section" id="work">
         <div class="container section-inner">
           <div class="reveal" style="margin-bottom: var(--space-6)">
-            <div class="eyebrow">Selected work</div>
-            <h2 class="section-title">
-              Platforms in production, plus one I built alone.
+            <div class="eyebrow" data-fa="نمونه‌کارهای منتخب">
+              Selected work
+            </div>
+            <h2
+              class="section-title"
+              data-fa="پلتفرم‌های عملیاتی و چند پروژه که به‌تنهایی ساختم."
+            >
+              Platforms in production, plus a handful I built on my own.
             </h2>
-            <p class="lede">
+            <p
+              class="lede"
+              data-fa="توسعه‌ی فرانت‌اند و نگهداری مستمر شش محصول فعال GIS در سافا، به‌علاوه‌ی چند پروژه‌ی شخصی — از جمله Iranzamin، یک راهنمای گردشگری فول‌استک — که پروژه‌های شخصی را هرکدام به‌تنهایی، از فرانت‌اند تا بک‌اند، طراحی و عرضه کرده‌ام."
+            >
               Front-end development and ongoing maintenance across six live GIS
-              products at Saafaa, plus Yooz — a workforce mobile app I designed
-              and shipped entirely on my own, front-end to database.
+              products at Saafaa, plus several personal projects — including
+              Iranzamin, a full-stack tourism guide — each designed and shipped
+              entirely on my own, front-end to back-end.
             </p>
           </div>
 
           <div class="flagship reveal">
             <span class="flagship-badge"
-              ><span class="dot"></span>Personal project — solo, start to
-              finish</span
+              ><span class="dot"></span
+              ><span data-fa="پروژه‌ی شخصی —  فول‌استک، از صفر تا صد"
+                >Personal project — solo, full-stack, start to finish</span
+              ></span
             >
-            <h3>Yooz — Workforce Attendance Mobile App</h3>
-            <p>
-              A mobile HR and attendance app I designed and built end to end:
-              two-step OTP login, live check-in dashboards, multi-step approval
-              workflows (Cartable), payroll, push notifications for approvals
-              and shift updates, and an admin console for managing users,
-              groups, and shifts.
-            </p>
-            <div class="stack-tags">
-              <span class="stack-tag">Angular 20</span>
-              <span class="stack-tag">Ionic 8 · Mobile</span>
-              <span class="stack-tag">NestJS</span>
-              <span class="stack-tag">Prisma</span>
-              <span class="stack-tag">PostgreSQL</span>
-              <span class="stack-tag">Redis</span>
-              <span class="stack-tag">JWT + OTP auth</span>
-              <span class="stack-tag">Firebase Notifications</span>
+            <div class="work-card-top">
+              <h3 data-fa="Iranzamin — گردشگری ایران‌زمین">
+                Iranzamin — Historic Iran Tourism Guide
+              </h3>
             </div>
+            <p
+              data-fa="یک اپلیکیشن فول‌استک راهنمای گردشگری برای شهرهای تاریخی ایران که کاملاً به‌تنهایی، از فرانت‌اند تا بک‌اند، طراحی و ساخته‌ام: یک API با NestJS و PostgreSQL پشت یک رابط کاربری کاملاً دستی و اختصاصی — بدون کامپوننت‌های پیش‌فرض Ionic — و بر پایه‌ی سیستم طراحی الهام‌گرفته از هنر هخامنشی و ایران باستان، با قاب‌های مزین به نقش نیلوفر، نقش‌مایه‌های پلکانی تخت جمشید، امتیازهای رزت‌شکل و تصاویر با قوس ایوانی. مسیریابی برای خودرو و عابر پیاده، نمای واقعیت افزوده (AR) برای کاوش در محل، جزئیات مکان‌ها همراه با نظرات و امتیازها، صفحه‌ی اصلی با حالت روشن و تاریک، و یک پنل مدیریتی کامل برای اداره‌ی مکان‌ها، ثبت اطلاعات و تأیید نظرات — کاملاً دوزبانه (فارسی و انگلیسی) و پوشش‌داده‌شده با ۳۲ تست e2e."
+            >
+              A full-stack tourism-guide app for Iran's historic cities that I
+              designed and built entirely on my own, front-end to back-end: a
+              NestJS + PostgreSQL API behind a fully custom, hand-drawn
+              interface — no default Ionic components — built around a design
+              system inspired by Achaemenid art and ancient Iran, with
+              lotus-inscription borders, Persepolis step patterns,
+              rosette-shaped ratings, and iwan-arch imagery. Car and pedestrian
+              route planning, an AR view for on-site exploration, place details
+              with reviews and ratings, a light and dark home screen, and a
+              full admin console for managing places, submissions, and comment
+              moderation — fully bilingual, English and Persian, and backed by
+              32 end-to-end tests.
+            </p>
             <div class="work-card-footer">
-              <div class="flagship-foot">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="3" y="11" width="18" height="10" rx="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-                Private build — architected and coded solo, from database schema
-                to UI
+              <div class="stack-tags">
+                <span class="stack-tag">NestJS</span>
+                <span class="stack-tag">PostgreSQL</span>
+                <span class="stack-tag">AR Navigator</span>
+                <span class="stack-tag">OSRM Routing</span>
+                <span class="stack-tag">Achaemenid Design System</span>
+                <span class="stack-tag">32 e2e Tests</span>
+                <span class="stack-tag">Docker</span>
               </div>
               <div
-                class="work-card-media"
-                data-gallery-title="Yooz — Workforce Attendance Mobile App"
-                data-gallery='["./assets/images/yooz-1.webp","./assets/images/yooz-2.webp","./assets/images/yooz-3.webp","./assets/images/yooz-4.webp","./assets/images/yooz-5.webp","./assets/images/yooz-6.webp","./assets/images/yooz-7.webp","./assets/images/yooz-8.webp","./assets/images/yooz-9.webp","./assets/images/yooz-10.webp","./assets/images/yooz-11.webp"]'
+                  class="work-card-media"
+                  data-gallery-title="Iranzamin — Historic Iran Tourism Guide"
+                  data-gallery-title-fa="Iranzamin — گردشگری ایران‌زمین"
+                  data-gallery='["./assets/images/iranzamin-0.webp","./assets/images/iranzamin-1.webp","./assets/images/iranzamin-2.webp","./assets/images/iranzamin-3.webp","./assets/images/iranzamin-4.webp","./assets/images/iranzamin-5.webp","./assets/images/iranzamin-6.webp","./assets/images/iranzamin-7.webp","./assets/images/iranzamin-8.webp"]'
+                >
+                  <img
+                    src="./assets/images/iranzamin-0.webp"
+                    alt="Iranzamin — Historic Iran Tourism Guide preview"
+                    loading="lazy"
+                  />
+                  <span class="work-card-media-count" data-fa="۹ عکس"
+                    >9 photos</span
+                  >
+                  <span class="work-card-media-badge"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" /></svg
+                    ><span data-fa="گالری">Gallery</span></span
+                  >
+                </div>
+            </div>
+            
+          </div>
+
+          <div class="personal-grid">
+            <div class="work-card reveal">
+              <div class="work-card-top">
+                <h4 data-fa="Yooz — اپلیکیشن موبایل حضور و غیاب نیروی کار">
+                  Yooz — Workforce Attendance Mobile App
+                </h4>
+              </div>
+              <span class="role-badge" data-fa="پروژه‌ی شخصی — از صفر تا صد"
+                >Personal project — solo, start to finish</span
               >
-                <img
-                  src="./assets/images/yooz-1.webp"
-                  alt="Yooz — Workforce Attendance Mobile App preview"
-                  loading="lazy"
-                />
-                <span class="work-card-media-count">11 photos</span>
-                <span class="work-card-media-badge"
+              <p
+                data-fa="یک اپلیکیشن موبایل منابع انسانی و حضور و غیاب که از ابتدا تا انتها طراحی و ساختم: ورود دومرحله‌ای با رمز یک‌بارمصرف (OTP)، داشبورد زنده‌ی ورود و خروج، گردش‌کار تأیید چندمرحله‌ای (Cartable)، حقوق و دستمزد، اعلان‌های پوش (Push) برای درخواست‌های تأیید و تغییرات شیفت، و پنل مدیریت کاربران، گروه‌ها و شیفت‌ها."
+              >
+                A mobile HR and attendance app I designed and built end to end:
+                two-step OTP login, live check-in dashboards, multi-step
+                approval workflows (Cartable), payroll, push notifications for
+                approvals and shift updates, and an admin console for managing
+                users, groups, and shifts.
+              </p>
+              <div class="work-card-footer">
+                <div class="work-card-tags">
+                  <span class="work-card-tag">Angular 20 · Ionic 8</span
+                  ><span class="work-card-tag">NestJS · Prisma</span
+                  ><span class="work-card-tag">PostgreSQL · Redis</span
+                  ><span class="work-card-tag">JWT + OTP · Firebase Push</span>
+                </div>
+                <div
+                  class="work-card-media"
+                  data-gallery-title="Yooz — Workforce Attendance Mobile App"
+                  data-gallery-title-fa="Yooz — اپلیکیشن موبایل حضور و غیاب نیروی کار"
+                  data-gallery='["./assets/images/yooz-1.webp","./assets/images/yooz-2.webp","./assets/images/yooz-3.webp","./assets/images/yooz-4.webp","./assets/images/yooz-5.webp","./assets/images/yooz-6.webp","./assets/images/yooz-7.webp","./assets/images/yooz-8.webp","./assets/images/yooz-9.webp","./assets/images/yooz-10.webp","./assets/images/yooz-11.webp"]'
+                >
+                  <img
+                    src="./assets/images/yooz-1.webp"
+                    alt="Yooz — Workforce Attendance Mobile App preview"
+                    loading="lazy"
+                  />
+                  <span class="work-card-media-count" data-fa="۱۱ عکس"
+                    >11 photos</span
+                  >
+                  <span class="work-card-media-badge"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" /></svg
+                    ><span data-fa="گالری">Gallery</span></span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="work-card reveal">
+              <div class="work-card-top">
+                <h4
+                  data-fa-html='Waqtnegar <span lang="fa" dir="rtl">(وقت‌نگار)</span> — مدیریت زمان Jira'
+                >
+                  Waqtnegar
+                  <span lang="fa" dir="rtl">(وقت‌نگار)</span> — Jira Worklog
+                  Manager
+                </h4>
+              </div>
+              <span
+                class="role-badge"
+                data-fa="پروژه‌ی شخصی — اپلیکیشن موبایل"
+                >Personal project — solo, mobile &amp; desktop</span
+              >
+              <p
+                data-fa="یک دستیار ثبت زمان موبایل‌محور برای Jira که مستقیماً با Jira REST API v2 ارتباط برقرار می‌کند و بدون نیاز به بک‌اند واسط است: ورود با نام کاربری و رمز عبور یا با توکن دسترسی شخصی (Personal Access Token)، مرور تسک‌ها با جست‌وجو و فیلترهای مبتنی بر JQL که از فراداده‌های زنده‌ی Jira ساخته شده‌اند، حرکت تسک‌ها در گردش‌کار واقعی‌شان و ثبت زمان در چند لمس. کاربر می‌تواند تایمر را روی یک تسک شروع کند، زمان را با تایمر اندازه‌گیری کند و سپس گزارش کار نهایی (worklog) را تأیید و ثبت کند. گزارش‌های روزانه، هفتگی و ماهانه بر پایه‌ی تقویم جلالی، در رابط کاربری فارسی، راست‌چین و تیره نمایش داده می‌شوند — همه حول یک هدف: پیدا کردن سریع تسک، ثبت سریع زمان و اینکه ببینید زمان صرف چه کاری شده است."
+              >
+                A mobile-first time-tracking companion for Jira that talks
+                straight to the Jira REST API v2 with no backend of its own:
+                sign in with a username and password or a Personal Access Token,
+                browse your tasks with search and JQL-driven filters built on
+                live Jira metadata, move issues through their real workflow, and
+                log work in a few taps. Start a timer right on a task to measure
+                the time, then confirm and submit the final worklog yourself.
+                Daily, weekly, and monthly reports run on a Jalali calendar
+                inside a Persian, RTL, dark-themed UI — built around one job:
+                find a task fast, log time fast, see where it went.
+              </p>
+              <div class="work-card-footer">
+                <div class="work-card-tags">
+                  <span class="work-card-tag">Angular 21 · Ionic 9</span
+                  ><span class="work-card-tag">Direct Jira REST v2</span
+                  ><span class="work-card-tag">Zoneless · Signals</span>
+                </div>
+                <div
+                  class="work-card-media"
+                  data-gallery-title="Waqtnegar — Jira Worklog Manager"
+                  data-gallery-title-fa="Waqtnegar — مدیریت زمان Jira"
+                  data-gallery='["./assets/images/waqtnegar-1.webp","./assets/images/waqtnegar-2.webp","./assets/images/waqtnegar-3.webp","./assets/images/waqtnegar-4.webp","./assets/images/waqtnegar-5.webp","./assets/images/waqtnegar-6.webp","./assets/images/waqtnegar-7.webp","./assets/images/waqtnegar-8.webp","./assets/images/waqtnegar-9.webp"]'
+                >
+                  <img
+                    src="./assets/images/waqtnegar-1.webp"
+                    alt="Waqtnegar — Jira Worklog Manager preview"
+                    loading="lazy"
+                  />
+                  <span class="work-card-media-count" data-fa="۹ عکس"
+                    >9 photos</span
+                  >
+                  <span class="work-card-media-badge"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" /></svg
+                    ><span data-fa="گالری">Gallery</span></span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="work-card reveal">
+              <div class="work-card-top">
+                <h4>Aurelia — Offline Music Player</h4>
+                <a
+                  class="work-card-link"
+                  href="https://github.com/msr-ir/aurelia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View source on GitHub"
                   ><svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
                   >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="M21 15l-5-5L5 21" /></svg
-                  >Gallery</span
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" /></svg
+                ></a>
+              </div>
+              <span class="role-badge"
+                >Personal project — solo, in progress</span
+              >
+              <p>
+                A premium, ad-free offline music player I'm building solo:
+                a real browser-based library scanner that reads folders via
+                the File System Access API and extracts genuine ID3/MP4
+                tags, a full signal-based playback engine (queue, shuffle,
+                repeat, sleep timer, play history), and a fully custom UI —
+                no generic Material Design — with light/dark/system theming
+                around a warm gold accent.
+              </p>
+              <div class="work-card-footer">
+                <div class="work-card-tags">
+                  <span class="work-card-tag">Angular 22 · Ionic 9</span
+                  ><span class="work-card-tag">Capacitor 8</span
+                  ><span class="work-card-tag">Real ID3/MP4 tag scanning</span>
+                </div>
+                <div
+                  class="work-card-media"
+                  data-gallery-title="Aurelia — Offline Music Player"
+                  data-gallery-title-fa="Aurelia — پخش‌کننده موسیقی آفلاین"
+                  data-gallery='["./assets/images/aurelia-1.webp","./assets/images/aurelia-2.webp","./assets/images/aurelia-3.webp","./assets/images/aurelia-4.webp"]'
                 >
+                  <img
+                    src="./assets/images/aurelia-1.webp"
+                    alt="Aurelia — Offline Music Player preview"
+                    loading="lazy"
+                  />
+                  <span class="work-card-media-count" data-fa="۴ عکس">4 photos</span>
+                  <span class="work-card-media-badge"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" /></svg
+                    ><span data-fa="گالری">Gallery</span></span
+                  >
+                </div>
+              </div>
+            </div> -->
+
+            <div class="work-card reveal">
+              <div class="work-card-top">
+                <h4 data-fa="Contacts — مدیریت مخاطبین چندفهرستی">
+                  Contacts — Multi-List Contact Manager
+                </h4>
+              </div>
+              <span
+                class="role-badge"
+                data-fa="پروژه‌ی شخصی — اپلیکیشن موبایل"
+                >Personal project — solo, mobile app</span
+              >
+              <p
+                data-fa="یک اپلیکیشن موبایل برای مدیریت مخاطبین که آن را به‌تنهایی با Angular 20، Ionic 8 و Capacitor 8 طراحی و ساختم: چند فهرست مخاطب با تصویر کاور و آیکون‌های رنگی متمایز، افزودن مخاطب به‌صورت دستی یا مستقیماً از دفترچه‌ی تلفن دستگاه و شماره‌گیری با یک لمس به‌همراه مرحله‌ی تأیید. شماره‌های موبایل ایرانی در همه‌جا اعتبارسنجی و قالب‌بندی خودکار می‌شوند، ذخیره‌سازی آفلاین‌محور است و کل رابط کاربری کاملاً راست‌چین با تایپوگرافی فارسی ارائه می‌شود."
+              >
+                A mobile contacts manager I designed and built solo with Angular
+                20, Ionic 8, and Capacitor 8: multiple contact lists with custom
+                cover photos and colour-coded icons, contacts added manually or
+                pulled straight from the device's native address book, and
+                one-tap dialling with a confirmation step. Iranian mobile
+                numbers are validated and auto-formatted everywhere they're
+                entered, storage is offline-first, and the whole UI ships fully
+                RTL with Persian typography.
+              </p>
+              <div class="work-card-footer">
+                <div class="work-card-tags">
+                  <span class="work-card-tag">Angular 20 · Ionic 8</span
+                  ><span class="work-card-tag">Capacitor 8</span
+                  ><span class="work-card-tag">Offline-first</span>
+                </div>
+                <div
+                  class="work-card-media"
+                  data-gallery-title="Contacts — Multi-List Contact Manager"
+                  data-gallery-title-fa="Contacts — مدیریت مخاطبین چندفهرستی"
+                  data-gallery='["./assets/images/contacts-1.webp","./assets/images/contacts-2.webp","./assets/images/contacts-3.webp","./assets/images/contacts-4.webp"]'
+                >
+                  <img
+                    src="./assets/images/contacts-1.webp"
+                    alt="Contacts — Multi-List Contact Manager preview"
+                    loading="lazy"
+                  />
+                  <span class="work-card-media-count" data-fa="۴ عکس"
+                    >4 photos</span
+                  >
+                  <span class="work-card-media-badge"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" /></svg
+                    ><span data-fa="گالری">Gallery</span></span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="work-card reveal">
+              <div class="work-card-top">
+                <h4>shamsi-datepicker</h4>
+              </div>
+              <span class="role-badge" data-fa="پروژه‌ی شخصی — پکیج npm"
+                >Personal project — solo, npm package</span
+              >
+              <p
+                data-fa="یک انتخاب‌گر تاریخ و زمان جلالی/میلادی بدون هیچ وابستگی، نوشته‌شده با TypeScript خالص: هسته‌ای بدون DOM که می‌توان از آن در Node یا هر فریم‌ورک دیگری استفاده کرد، همراه با آداپترهای سبک برای Angular، React و JavaScript خالص. این انتخاب‌گر امکان انتخاب یک تاریخ یا یک بازه، انتخاب زمان اختیاری، بومی‌سازی کامل برای فارسی و چیدمان راست‌چین و تم‌بندی مستقل برای هر نمونه را فراهم می‌کند."
+              >
+                A dependency-free Jalali/Gregorian date &amp; time picker
+                written in plain TypeScript: a DOM-free core usable from Node or
+                any framework, with thin adapters for Angular, React, and
+                vanilla JS. Single-date or range selection, an optional time
+                picker, full RTL/Persian localisation, and independent
+                per-instance theming for multiple pickers on the same page.
+              </p>
+              <div class="work-card-footer">
+                <div class="work-card-tags">
+                  <span class="work-card-tag">TypeScript · Zero deps</span
+                  ><span class="work-card-tag">Angular · React · Vanilla</span
+                  ><span class="work-card-tag">Jalali ⇄ Gregorian</span>
+                </div>
+                <div
+                  class="work-card-media"
+                  data-gallery-title="shamsi-datepicker"
+                  data-gallery-title-fa="shamsi-datepicker"
+                  data-gallery='["./assets/images/shamsi-datepicker-1.webp","./assets/images/shamsi-datepicker-2.webp"]'
+                >
+                  <img
+                    src="./assets/images/shamsi-datepicker-1.webp"
+                    alt="shamsi-datepicker preview"
+                    loading="lazy"
+                  />
+                  <span class="work-card-media-count" data-fa="۲ عکس"
+                    >2 photos</span
+                  >
+                  <span class="work-card-media-badge"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" /></svg
+                    ><span data-fa="گالری">Gallery</span></span
+                  >
+                </div>
               </div>
             </div>
           </div>
 
-          <div
-            class="work-card work-card--featured reveal"
-            rel="noopener"
-          >
+          <div class="section-divider reveal">
+            <span class="section-divider-line"></span>
+            <span
+              class="section-divider-label"
+              data-fa="کارهای شرکتی و مشتریان"
+              >Company &amp; client work</span
+            >
+            <span class="section-divider-line"></span>
+          </div>
+
+          <div class="work-card work-card--featured reveal" rel="noopener">
             <div class="work-card-top">
               <h4>Geotajak3</h4>
             </div>
-            <span class="role-badge">Front-end developer &amp; maintenance</span>
-            <p>
+            <span class="role-badge" data-fa="توسعه‌دهنده‌ی فرانت‌اند و نگهداری"
+              >Front-end developer &amp; maintenance</span
+            >
+            <p
+              data-fa="یک هسته‌ی متن‌باز WebGIS برای سازمان‌هایی که حجم زیادی از داده‌های جغرافیایی را مدیریت می‌کنند — لایه‌های وکتور/رستر، تصاویر ماهواره‌ای و نقشه‌های سه‌بعدی، سرویس‌های کامل مبتنی بر استانداردهای OGC، نقشه‌نگاری پیشرفته، رندر بهینه‌شده با حافظه‌ی نهان (کش)، اپلیکیشن موبایل GIS آماده برای کار میدانی و ابزارهای گردش‌کار Cartable که به‌صورت یکپارچه در آن ادغام شده‌اند."
+            >
               An open-source WebGIS core for organizations managing large
               volumes of geographic data — vector/raster layers, satellite
               imagery, and 3D maps, with full OGC-standard services, advanced
@@ -2411,6 +2966,7 @@
               <!-- <div
                 class="work-card-media"
                 data-gallery-title="Geotajak3"
+                data-gallery-title-fa="Geotajak3"
                 data-gallery='["https://picsum.photos/seed/geotajak3-1/1000/625","https://picsum.photos/seed/geotajak3-2/1000/625","https://picsum.photos/seed/geotajak3-3/1000/625","https://picsum.photos/seed/geotajak3-4/1000/625","https://picsum.photos/seed/geotajak3-5/1000/625"]'
               >
                 <img
@@ -2418,7 +2974,7 @@
                   alt="Geotajak3 preview"
                   loading="lazy"
                 />
-                <span class="work-card-media-count">5 photos</span>
+                <span class="work-card-media-count" data-fa="۵ عکس">5 photos</span>
                 <span class="work-card-media-badge"
                   ><svg
                     viewBox="0 0 24 24"
@@ -2429,7 +2985,7 @@
                     <rect x="3" y="3" width="18" height="18" rx="2" />
                     <circle cx="8.5" cy="8.5" r="1.5" />
                     <path d="M21 15l-5-5L5 21" /></svg
-                  >Gallery</span
+                  ><span data-fa="گالری">Gallery</span></span
                 >
               </div> -->
             </div>
@@ -2450,8 +3006,12 @@
                     <path d="M12 13v8" /></svg
                 ></span>
               </div>
-              <span class="role-badge">npm package — Geotajak ecosystem</span>
-              <p>
+              <span class="role-badge" data-fa="پکیج npm — اکوسیستم Geotajak"
+                >npm package — Geotajak ecosystem</span
+              >
+              <p
+                data-fa="یک پوشش (Wrapper) سبک برای OpenLayers که آن را به‌عنوان یک پکیج npm طراحی و منتشر کردم: لایه‌های WMS با GetFeatureInfo زنده، ابزارهای ترسیم و اندازه‌گیری، نقشه‌های پایه‌ی XYZ به‌شکل پراکسی یا مستقیم و رابط کاربری با تم قابل‌تنظیم (نوار ابزار، کنترل نمایش لایه‌ها، انتخاب‌گر رنگ و HUD). این پوشش مستقل از فریم‌ورک است و نمونه‌های آماده‌ای برای React و Angular دارد."
+              >
                 A lightweight OpenLayers wrapper I designed and published as an
                 npm package: WMS layers with live GetFeatureInfo, draw &amp;
                 measurement tools, proxied or direct XYZ basemaps, and a fully
@@ -2467,6 +3027,7 @@
                 <div
                   class="work-card-media"
                   data-gallery-title="geotajak-sdk"
+                  data-gallery-title-fa="geotajak-sdk"
                   data-gallery='["./assets/images/geotajak-sdk-1.webp","./assets/images/geotajak-sdk-2.webp","./assets/images/geotajak-sdk-3.webp"]'
                 >
                   <img
@@ -2474,7 +3035,9 @@
                     alt="geotajak-sdk preview"
                     loading="lazy"
                   />
-                  <span class="work-card-media-count">3 photos</span>
+                  <span class="work-card-media-count" data-fa="۳ عکس"
+                    >3 photos</span
+                  >
                   <span class="work-card-media-badge"
                     ><svg
                       viewBox="0 0 24 24"
@@ -2485,22 +3048,24 @@
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <path d="M21 15l-5-5L5 21" /></svg
-                    >Gallery</span
+                    ><span data-fa="گالری">Gallery</span></span
                   >
                 </div>
               </div>
             </div>
-            
-            <div
-              class="work-card reveal"
-              
-              rel="noopener"
-            >
+
+            <div class="work-card reveal" rel="noopener">
               <div class="work-card-top">
-                <h4>Data Catalog Platform</h4>
+                <h4 data-fa="پلتفرم کاتالوگ داده‌ها">
+                  Data Catalog Platform
+                </h4>
               </div>
-              <span class="role-badge">Front-end developer &amp; maintenance</span>
-              <p>
+              <span class="role-badge" data-fa="توسعه‌دهنده‌ی فرانت‌اند و نگهداری"
+                >Front-end developer &amp; maintenance</span
+              >
+              <p
+                data-fa="درگاهی در مقیاس ملی برای جست‌وجو، پیش‌نمایش و دانلود داده‌های مکانی منتشرشده توسط نهادهای دولتی و سازمانی، با دسترسی مستقیم WMS/WFS، فراداده‌های غنی و امکان فیلتر بر اساس دسته و برچسب."
+              >
                 A national-scale hub for searching, previewing, and downloading
                 spatial datasets published by government and organizational data
                 providers, with direct WMS/WFS access, rich metadata, and
@@ -2514,6 +3079,7 @@
                 <!-- <div
                   class="work-card-media"
                   data-gallery-title="Data Catalog Platform"
+                  data-gallery-title-fa="پلتفرم فهرست داده‌ها"
                   data-gallery='["https://picsum.photos/seed/datacatalog-1/900/600","https://picsum.photos/seed/datacatalog-2/900/600","https://picsum.photos/seed/datacatalog-3/900/600"]'
                 >
                   <img
@@ -2521,7 +3087,7 @@
                     alt="Data Catalog Platform preview"
                     loading="lazy"
                   />
-                  <span class="work-card-media-count">3 photos</span>
+                  <span class="work-card-media-count" data-fa="۳ عکس">3 photos</span>
                   <span class="work-card-media-badge"
                     ><svg
                       viewBox="0 0 24 24"
@@ -2532,22 +3098,21 @@
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <path d="M21 15l-5-5L5 21" /></svg
-                    >Gallery</span
+                    ><span data-fa="گالری">Gallery</span></span
                   >
                 </div> -->
               </div>
             </div>
-            <div
-              class="work-card reveal"
-              
-              rel="noopener"
-            >
+            <div class="work-card reveal" rel="noopener">
               <div class="work-card-top">
-                <h4>Accident Analysis</h4>
-               
+                <h4 data-fa="تحلیل تصادفات">Accident Analysis</h4>
               </div>
-              <span class="role-badge">Front-end dev &amp; maintenance</span>
-              <p>
+              <span class="role-badge" data-fa="توسعه‌دهنده‌ی فرانت‌اند و نگهداری"
+                >Front-end dev &amp; maintenance</span
+              >
+              <p
+                data-fa="نقشه‌سازی و تحلیل داده‌های تصادفات رانندگی تا مسئولان بتوانند الگوهای پرخطر را شناسایی و برای ایمنی راه‌ها اقدام کنند — با پشتیبانی از بارگذاری ShapeFile، GeoTIFF و KML، مدیریت نسخه‌های لایه‌ها و سازگاری کامل با استانداردهای OGC (WMS/WFS/WCS/CSW)، ساخته‌شده بر پایه‌ی هسته‌ی Geotajak."
+              >
                 Maps and analyzes traffic-accident data so authorities can spot
                 risk patterns and act on road safety — with ShapeFile, GeoTIFF,
                 and KML import, layer version control, and full OGC
@@ -2562,6 +3127,7 @@
                 <!-- <div
                   class="work-card-media"
                   data-gallery-title="Accident Analysis"
+                  data-gallery-title-fa="تحلیل تصادفات"
                   data-gallery='["https://picsum.photos/seed/accident-1/900/600","https://picsum.photos/seed/accident-2/900/600","https://picsum.photos/seed/accident-3/900/600"]'
                 >
                   <img
@@ -2569,7 +3135,7 @@
                     alt="Accident Analysis preview"
                     loading="lazy"
                   />
-                  <span class="work-card-media-count">3 photos</span>
+                  <span class="work-card-media-count" data-fa="۳ عکس">3 photos</span>
                   <span class="work-card-media-badge"
                     ><svg
                       viewBox="0 0 24 24"
@@ -2580,22 +3146,22 @@
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <path d="M21 15l-5-5L5 21" /></svg
-                    >Gallery</span
+                    ><span data-fa="گالری">Gallery</span></span
                   >
                 </div> -->
               </div>
             </div>
 
-            <div
-              class="work-card reveal"
-              
-              rel="noopener"
-            >
+            <div class="work-card reveal" rel="noopener">
               <div class="work-card-top">
-                <h4>Drilling Management</h4>
+                <h4 data-fa="مدیریت حفاری">Drilling Management</h4>
               </div>
-              <span class="role-badge">Front-end developer</span>
-              <p>
+              <span class="role-badge" data-fa="توسعه‌دهنده‌ی فرانت‌اند"
+                >Front-end developer</span
+              >
+              <p
+                data-fa="رقومی‌سازی فرایند صدور مجوز حفاری و گودبرداری شهری، با پایش بلادرنگ عملیات روی نقشه برای شناسایی تداخل با شبکه‌های تأسیساتی و پیشگیری از آن پیش از وقوع."
+              >
                 Digitizes the permit process for urban drilling and excavation,
                 tracking operations on the map in real time to catch and prevent
                 utility-network overlaps before they happen.
@@ -2608,6 +3174,7 @@
                 <!-- <div
                   class="work-card-media"
                   data-gallery-title="Drilling Management"
+                  data-gallery-title-fa="مدیریت حفاری"
                   data-gallery='["https://picsum.photos/seed/drilling-1/900/600","https://picsum.photos/seed/drilling-2/900/600","https://picsum.photos/seed/drilling-3/900/600"]'
                 >
                   <img
@@ -2615,7 +3182,7 @@
                     alt="Drilling Management preview"
                     loading="lazy"
                   />
-                  <span class="work-card-media-count">3 photos</span>
+                  <span class="work-card-media-count" data-fa="۳ عکس">3 photos</span>
                   <span class="work-card-media-badge"
                     ><svg
                       viewBox="0 0 24 24"
@@ -2626,23 +3193,22 @@
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <path d="M21 15l-5-5L5 21" /></svg
-                    >Gallery</span
+                    ><span data-fa="گالری">Gallery</span></span
                   >
                 </div> -->
               </div>
             </div>
 
-            <div
-              class="work-card reveal"
-              
-              rel="noopener"
-            >
+            <div class="work-card reveal" rel="noopener">
               <div class="work-card-top">
-                <h4>Fleet Management (FMS)</h4>
-               
+                <h4 data-fa="مدیریت ناوگان (FMS)">Fleet Management (FMS)</h4>
               </div>
-              <span class="role-badge">Front-end developer</span>
-              <p>
+              <span class="role-badge" data-fa="توسعه‌دهنده‌ی فرانت‌اند"
+                >Front-end developer</span
+              >
+              <p
+                data-fa="ردیابی GPS و کنترل ناوگان برای شهرداری شیراز، ساخته‌شده بر پایه‌ی پلتفرم Traccar — نمایش زنده‌ی موقعیت خودروها، مدیریت رانندگان و شیفت‌ها، گزارش مسیرها و هشدارهای هوشمند."
+              >
                 Real-time GPS tracking and fleet control for Shiraz
                 Municipality, built on the Traccar platform — live vehicle
                 positions, driver &amp; shift management, route reports, and
@@ -2656,6 +3222,7 @@
                 <!-- <div
                   class="work-card-media"
                   data-gallery-title="Fleet Management (FMS)"
+                  data-gallery-title-fa="مدیریت ناوگان (FMS)"
                   data-gallery='["https://picsum.photos/seed/fms-1/900/600","https://picsum.photos/seed/fms-2/900/600","https://picsum.photos/seed/fms-3/900/600"]'
                 >
                   <img
@@ -2663,7 +3230,7 @@
                     alt="Fleet Management preview"
                     loading="lazy"
                   />
-                  <span class="work-card-media-count">3 photos</span>
+                  <span class="work-card-media-count" data-fa="۳ عکس">3 photos</span>
                   <span class="work-card-media-badge"
                     ><svg
                       viewBox="0 0 24 24"
@@ -2674,7 +3241,7 @@
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <path d="M21 15l-5-5L5 21" /></svg
-                    >Gallery</span
+                    ><span data-fa="گالری">Gallery</span></span
                   >
                 </div> -->
               </div>
@@ -2689,11 +3256,17 @@
           <div class="contact-panel">
             <div class="contact-grid">
               <div class="reveal">
-                <div class="eyebrow">Contact</div>
-                <h2 class="contact-title">
+                <div class="eyebrow" data-fa="تماس">Contact</div>
+                <h2
+                  class="contact-title"
+                  data-fa="بیایید چیزی بسازیم که ارزش نقشه‌شدن داشته باشد."
+                >
                   Let's build something worth putting on the map.
                 </h2>
-                <p class="lede">
+                <p
+                  class="lede"
+                  data-fa="برای نقش‌های فرانت‌اند و WebGIS آماده‌ی همکاری هستم — از طریق ایمیل یا تلفن تماس بگیرید یا در لینکدین پیام بدهید."
+                >
                   Open to front-end and WebGIS roles — reach out by email or
                   phone, or send a message on LinkedIn.
                 </p>
@@ -2712,7 +3285,8 @@
                       <path d="M3 7l9 6 9-6" />
                     </svg>
                     <div>
-                      <span class="contact-row-label">Email</span
+                      <span class="contact-row-label" data-fa="ایمیل"
+                        >Email</span
                       ><span class="contact-row-value">msr26.ir@gmail.com</span>
                     </div>
                   </div>
@@ -2739,8 +3313,10 @@
                       />
                     </svg>
                     <div>
-                      <span class="contact-row-label">Phone</span
-                      ><span class="contact-row-value">+98 913 468 7626</span>
+                      <span class="contact-row-label" data-fa="تلفن">Phone</span
+                      ><span class="contact-row-value" dir="ltr"
+                        >+98 913 468 7626</span
+                      >
                     </div>
                   </div>
                   <span class="contact-row-arrow"
@@ -2773,7 +3349,8 @@
                       <circle cx="4" cy="4" r="2" />
                     </svg>
                     <div>
-                      <span class="contact-row-label">LinkedIn</span
+                      <span class="contact-row-label" data-fa="لینکدین"
+                        >LinkedIn</span
                       ><span class="contact-row-value">mojtaba-sajadfar</span>
                     </div>
                   </div>
@@ -2801,8 +3378,9 @@
                       <circle cx="12" cy="10" r="2.5" />
                     </svg>
                     <div>
-                      <span class="contact-row-label">Location</span
-                      ><span class="contact-row-value"
+                      <span class="contact-row-label" data-fa="موقعیت"
+                        >Location</span
+                      ><span class="contact-row-value" data-fa="یزد، ایران"
                         >Yazd, Islamic Republic Of Iran</span
                       >
                     </div>
@@ -2818,10 +3396,13 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img src="./assets/logo.png" alt="" />
-          <span>© <span id="year"></span> Mojtaba Sajadfar</span>
+          <img src="./assets/msr-ir.png" alt="" />
+          <span
+            >© <span id="year"></span>
+            <span data-fa="مجتبی سجادفر">Mojtaba Sajadfar</span></span
+          >
         </div>
-        <div class="footer-tag">
+        <div class="footer-tag" data-fa="تمامی حقوق محفوظ است.">
           All rights reserved.
         </div>
       </div>
@@ -2834,6 +3415,7 @@
       role="dialog"
       aria-modal="true"
       aria-label="Project gallery"
+      data-aria-label-fa="گالری پروژه"
       aria-hidden="true"
     >
       <div class="gallery-modal-backdrop" id="galleryBackdrop"></div>
@@ -2844,6 +3426,7 @@
             class="gallery-close-btn"
             id="galleryClose"
             aria-label="Close gallery"
+            data-aria-label-fa="بستن گالری"
           >
             <svg
               viewBox="0 0 24 24"
@@ -2860,6 +3443,7 @@
             class="gallery-nav-btn gallery-nav-prev"
             id="galleryPrev"
             aria-label="Previous image"
+            data-aria-label-fa="تصویر قبلی"
           >
             <svg
               viewBox="0 0 24 24"
@@ -2875,6 +3459,7 @@
             class="gallery-nav-btn gallery-nav-next"
             id="galleryNext"
             aria-label="Next image"
+            data-aria-label-fa="تصویر بعدی"
           >
             <svg
               viewBox="0 0 24 24"
@@ -3169,6 +3754,11 @@
         "(prefers-reduced-motion: reduce)",
       ).matches;
       const statEls = document.querySelectorAll(".stat-num");
+      const statLocale = () =>
+        document.documentElement.classList.contains("lang-fa")
+          ? "fa-IR"
+          : "en-US";
+      const formatStat = (n) => n.toLocaleString(statLocale());
       const statObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -3176,7 +3766,8 @@
             const el = entry.target;
             const target = parseInt(el.dataset.count, 10);
             if (reduceMotion) {
-              el.textContent = target;
+              el.textContent = formatStat(target);
+              el.classList.add("counted");
               statObserver.unobserve(el);
               return;
             }
@@ -3186,9 +3777,10 @@
               if (!start) start = ts;
               const progress = Math.min((ts - start) / duration, 1);
               const eased = 1 - Math.pow(1 - progress, 3);
-              el.textContent = Math.round(eased * target);
+              el.textContent = formatStat(Math.round(eased * target));
               if (progress < 1) requestAnimationFrame(step);
             }
+            el.classList.add("counted");
             requestAnimationFrame(step);
             statObserver.unobserve(el);
           });
@@ -3343,6 +3935,10 @@
           el.setAttribute("tabindex", "0");
           el.setAttribute("role", "button");
           el.setAttribute("aria-label", "View project gallery");
+          el.setAttribute(
+            "data-aria-label-fa",
+            "مشاهده‌ی گالری پروژه",
+          );
           const trigger = (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -3354,13 +3950,105 @@
             } catch (err) {
               imgs = raw.split(",").map((s) => s.trim());
             }
-            const title = el.getAttribute("data-gallery-title") || "";
+            const titleEn = el.getAttribute("data-gallery-title") || "";
+            const titleFa = el.getAttribute("data-gallery-title-fa") || titleEn;
+            const title = document.documentElement.classList.contains("lang-fa")
+              ? titleFa
+              : titleEn;
             openGallery(imgs, title, 0);
           };
           el.addEventListener("click", trigger);
           el.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") trigger(e);
           });
+        });
+      })();
+
+      // ---------- Bilingual toggle (EN / FA) ----------
+      (function () {
+        var STORAGE_KEY = "msr-lang";
+
+        function getStoredLang() {
+          try {
+            return localStorage.getItem(STORAGE_KEY);
+          } catch (e) {
+            return null;
+          }
+        }
+        function storeLang(lang) {
+          try {
+            localStorage.setItem(STORAGE_KEY, lang);
+          } catch (e) {}
+        }
+
+        function applyLang(lang) {
+          var isFa = lang === "fa";
+          document.documentElement.lang = lang;
+          document.documentElement.classList.toggle("lang-fa", isFa);
+
+          document.querySelectorAll("[data-fa]").forEach(function (el) {
+            if (el.dataset.en === undefined) {
+              el.dataset.en = el.textContent;
+            }
+            el.textContent = isFa ? el.dataset.fa : el.dataset.en;
+          });
+
+          document.querySelectorAll("[data-fa-html]").forEach(function (el) {
+            if (el.dataset.enHtml === undefined) {
+              el.dataset.enHtml = el.innerHTML;
+            }
+            el.innerHTML = isFa ? el.dataset.faHtml : el.dataset.enHtml;
+          });
+
+          document.querySelectorAll("[data-href-fa]").forEach(function (el) {
+            if (el.dataset.hrefEn === undefined) {
+              el.dataset.hrefEn = el.getAttribute("href");
+            }
+            el.setAttribute(
+              "href",
+              isFa ? el.dataset.hrefFa : el.dataset.hrefEn,
+            );
+          });
+
+          document.querySelectorAll("[data-aria-label-fa]").forEach(function (el) {
+            if (el.dataset.ariaLabelEn === undefined) {
+              el.dataset.ariaLabelEn = el.getAttribute("aria-label");
+            }
+            el.setAttribute(
+              "aria-label",
+              isFa ? el.dataset.ariaLabelFa : el.dataset.ariaLabelEn,
+            );
+          });
+
+          document.querySelectorAll(".stat-num.counted").forEach(function (el) {
+            el.textContent = Number(el.dataset.count).toLocaleString(
+              isFa ? "fa-IR" : "en-US",
+            );
+          });
+
+          document.querySelectorAll(".lang-toggle").forEach(function (btn) {
+            btn.textContent = isFa ? "EN" : "FA";
+            btn.setAttribute(
+              "aria-label",
+              isFa ? "Switch to English" : "Switch to Persian",
+            );
+          });
+
+          storeLang(lang);
+        }
+
+        function toggleLang() {
+          var current = document.documentElement.classList.contains("lang-fa")
+            ? "fa"
+            : "en";
+          applyLang(current === "fa" ? "en" : "fa");
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+          document.querySelectorAll(".lang-toggle").forEach(function (btn) {
+            btn.addEventListener("click", toggleLang);
+          });
+          applyLang(getStoredLang() || "en");
         });
       })();
     </script>
